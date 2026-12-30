@@ -1,0 +1,2210 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4F5F7">
+<title>יש על מי לבנות · ניהול</title>
+<style>/* מנוע המערכות של קלוד לעצלנים: רכיבים מובייל פירסט + חמש ערכות נושא (library/styles.md).
+   כל ערכת נושא מגדירה את אותם משתנים. המבנה זהה, והאופי משתנה. */
+
+:root, [data-theme="clean-pro"] {
+  --bg: #F4F5F7;
+  --bg-fx: none;
+  --surface: #FFFFFF;
+  --surface-2: #F1F2F5;
+  --text: #111827;
+  --muted: #6B7280;
+  --line: #E5E7EB;
+  --accent: #2563EB;
+  --on-accent: #FFFFFF;
+  --hero: #111827;
+  --on-hero: #FFFFFF;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --shadow: 0 1px 2px rgb(17 24 39 / .05), 0 8px 22px rgb(17 24 39 / .06);
+  --glass: none;
+  --nav-bg: #FFFFFF;
+  --nav-text: #9CA3AF;
+  --nav-active: #111827;
+  --nav-active-bg: transparent;
+  --font-head: system-ui, 'Segoe UI', Arial, sans-serif;
+  --head-weight: 800;
+  --num-weight: 800;
+  --tile-1: var(--surface); --tile-2: var(--surface); --tile-3: var(--surface); --tile-4: var(--surface);
+}
+
+[data-theme="bold-dark"] {
+  --bg: #0C0C0F;
+  --surface: #18181D;
+  --surface-2: #232329;
+  --text: #F4F4F6;
+  --muted: #8E8E99;
+  --line: #2B2B33;
+  --accent: #FFE14D;
+  --on-accent: #111111;
+  --hero: var(--accent);
+  --on-hero: var(--on-accent);
+  --radius: 18px;
+  --radius-lg: 26px;
+  --shadow: 0 12px 30px rgb(0 0 0 / .35);
+  --nav-bg: #1E1E24;
+  --nav-text: #8E8E99;
+  --nav-active: var(--on-accent);
+  --nav-active-bg: var(--accent);
+  --font-head: system-ui, 'Segoe UI', Arial, sans-serif;
+  --head-weight: 900;
+  --num-weight: 900;
+}
+
+[data-theme="soft-air"] {
+  --bg: #EEECF5;
+  --bg-fx: linear-gradient(165deg, #E7E4F1 0%, #F7F6FB 55%, #ECE9F5 100%);
+  --surface: rgb(255 255 255 / .62);
+  --surface-2: rgb(255 255 255 / .45);
+  --text: #1F1C2E;
+  --muted: #7B7792;
+  --line: rgb(31 28 46 / .08);
+  --accent: #5B5BD6;
+  --on-accent: #FFFFFF;
+  --hero: rgb(255 255 255 / .72);
+  --on-hero: #1F1C2E;
+  --radius: 20px;
+  --radius-lg: 28px;
+  --shadow: 0 10px 30px rgb(80 70 140 / .10);
+  --glass: blur(16px);
+  --nav-bg: rgb(255 255 255 / .82);
+  --nav-text: #8E8AA5;
+  --nav-active: #FFFFFF;
+  --nav-active-bg: #1F1C2E;
+  --font-head: system-ui, 'Segoe UI', Arial, sans-serif;
+  --head-weight: 700;
+  --num-weight: 300;
+}
+
+[data-theme="photo-immersive"] {
+  --bg: #0E1714;
+  --surface: rgb(255 255 255 / .08);
+  --surface-2: rgb(255 255 255 / .13);
+  --text: #F3F6F4;
+  --muted: #A9B8B1;
+  --line: rgb(255 255 255 / .12);
+  --accent: #FFFFFF;
+  --on-accent: #0E1714;
+  --hero: rgb(255 255 255 / .1);
+  --on-hero: #FFFFFF;
+  --radius: 22px;
+  --radius-lg: 30px;
+  --shadow: 0 16px 40px rgb(0 0 0 / .35);
+  --glass: blur(14px);
+  --nav-bg: rgb(20 32 28 / .72);
+  --nav-text: #A9B8B1;
+  --nav-active: var(--on-accent);
+  --nav-active-bg: var(--accent);
+  --font-head: system-ui, 'Segoe UI', Arial, sans-serif;
+  --head-weight: 500;
+  --num-weight: 300;
+}
+
+[data-theme="playful-blocks"] {
+  --bg: #FFF9EF;
+  --surface: #FFFFFF;
+  --surface-2: #FFF1DC;
+  --text: #1C1B1F;
+  --muted: #6E6A75;
+  --line: #F0E6D6;
+  --accent: #1C1B1F;
+  --on-accent: #FFFFFF;
+  --hero: #FFE48A;
+  --on-hero: #1C1B1F;
+  --radius: 22px;
+  --radius-lg: 30px;
+  --shadow: 0 2px 0 rgb(28 27 31 / .06), 0 10px 24px rgb(120 90 40 / .08);
+  --nav-bg: #FFFFFF;
+  --nav-text: #9A95A2;
+  --nav-active: #FFFFFF;
+  --nav-active-bg: #1C1B1F;
+  --font-head: system-ui, 'Segoe UI', Arial, sans-serif;
+  --head-weight: 800;
+  --num-weight: 800;
+  --tile-1: #FFE48A; --tile-2: #E3DAFF; --tile-3: #CDEFDF; --tile-4: #FFD8C6;
+}
+
+/* סגול ורך: לבנדר בהיר, כרטיס סגול למספר החשוב, אריחים צבעוניים. נלמד מהשראות של מערכות משמרות ומשימות (בתי ספר) */
+[data-theme="school-soft"] {
+  --bg: #F3F1FB;
+  --bg-fx: linear-gradient(170deg, #EEEAFB 0%, #F8F7FD 50%, #F1EEFB 100%);
+  --surface: #FFFFFF;
+  --surface-2: #EEEBFA;
+  --text: #1E1B3A;
+  --muted: #6E6A8A;
+  --line: #E6E2F5;
+  --accent: #6C4CF1;
+  --on-accent: #FFFFFF;
+  --hero: linear-gradient(140deg, #6C4CF1, #8B6CFF);
+  --on-hero: #FFFFFF;
+  --radius: 20px;
+  --radius-lg: 28px;
+  --shadow: 0 2px 4px rgb(108 76 241 / .05), 0 14px 30px rgb(108 76 241 / .10);
+  --nav-bg: #FFFFFF;
+  --nav-text: #9C98B5;
+  --nav-active: #FFFFFF;
+  --nav-active-bg: #6C4CF1;
+  --font-head: system-ui, 'Segoe UI', Arial, sans-serif;
+  --head-weight: 700;
+  --num-weight: 800;
+  --tile-1: #FFD9B3; --tile-2: #CFE6FF; --tile-3: #FFD3E1; --tile-4: #E3DAFF;
+}
+[data-theme="school-soft"] .nav a.on { padding-inline: 14px; }
+[data-theme="school-soft"] .kpi:nth-child(2) { background: var(--tile-1); }
+[data-theme="school-soft"] .kpi:nth-child(3) { background: var(--tile-2); }
+[data-theme="school-soft"] .kpi:nth-child(4) { background: var(--tile-3); }
+
+/* צבעי סטטוס */
+:root { --c-red: #E5484D; --c-orange: #F76B15; --c-yellow: #E0A100; --c-green: #12A150; --c-teal: #0E9F9A; --c-blue: #3B6CF6; --c-purple: #8E4EC6; --c-gray: #8B8D98; }
+
+/* ---------- בסיס ---------- */
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { background: var(--bg); }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, 'Segoe UI', Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg-fx, none), var(--bg);
+  background-attachment: fixed;
+  overflow-x: clip;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-family: var(--font-head); font-weight: var(--head-weight); line-height: 1.15; text-wrap: balance; }
+.i { width: 22px; height: 22px; flex: none; }
+.ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+.muted { color: var(--muted); }
+[hidden] { display: none !important; }
+
+/* ---------- מבנה ---------- */
+.app { padding: 0 16px calc(170px + env(safe-area-inset-bottom)); max-width: 640px; margin: 0 auto; }
+.top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 0; margin-bottom: 4px; background: linear-gradient(var(--bg) 70%, transparent); }
+[data-theme="soft-air"] .top { background: transparent; backdrop-filter: blur(10px); }
+[data-theme="photo-immersive"] .top { background: linear-gradient(rgb(14 23 20 / .9) 60%, transparent); }
+.top__title { flex: 1; min-width: 0; }
+.top__title h1 { font-size: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.top__title small { display: block; font-size: 13px; color: var(--muted); }
+.icon-btn { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--surface); color: var(--text); box-shadow: var(--shadow); backdrop-filter: var(--glass); cursor: pointer; }
+.avatar { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 50%; font-weight: 800; color: var(--on-accent); background: var(--accent); }
+.brand-logo { height: 34px; width: auto; }
+
+/* ---------- ניווט ---------- */
+.nav { position: fixed; z-index: 30; display: flex; justify-content: space-around; gap: 4px; }
+.nav a { display: grid; justify-items: center; gap: 2px; min-width: 56px; padding: 8px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; color: var(--nav-text); }
+.nav a.on { color: var(--nav-active); background: var(--nav-active-bg); }
+/* סרגל מלא: נקי וצבעוני */
+.nav { left: 0; right: 0; bottom: 0; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); background: var(--nav-bg); border-top: 1px solid var(--line); }
+[data-theme="clean-pro"] .nav a.on { color: var(--accent); }
+/* גלולה צפה: כהה, רך, תמונתי */
+[data-theme="bold-dark"] .nav, [data-theme="soft-air"] .nav, [data-theme="photo-immersive"] .nav {
+  left: 16px; right: 16px; bottom: calc(14px + env(safe-area-inset-bottom)); max-width: 460px; margin: 0 auto;
+  padding: 8px; border: 1px solid var(--line); border-radius: 999px; box-shadow: var(--shadow); backdrop-filter: blur(16px);
+}
+[data-theme="bold-dark"] .nav a span, [data-theme="soft-air"] .nav a span, [data-theme="photo-immersive"] .nav a span { display: none; }
+[data-theme="bold-dark"] .nav a, [data-theme="soft-air"] .nav a, [data-theme="photo-immersive"] .nav a { min-width: 52px; height: 52px; place-content: center; }
+[data-theme="soft-air"] .nav a.on { border-radius: 16px; }
+[data-theme="playful-blocks"] .nav a.on { padding-inline: 14px; }
+
+/* כפתור צף */
+.fab { position: fixed; z-index: 31; left: 18px; bottom: calc(92px + env(safe-area-inset-bottom)); display: inline-flex; align-items: center; gap: 8px; height: 58px; padding: 0 22px; border: 0; border-radius: 999px; font-weight: 800; font-size: 16px; color: var(--on-accent); background: var(--accent); box-shadow: 0 12px 28px color-mix(in srgb, var(--accent) 45%, transparent); cursor: pointer; }
+[data-theme="bold-dark"] .fab, [data-theme="soft-air"] .fab, [data-theme="photo-immersive"] .fab { bottom: calc(96px + env(safe-area-inset-bottom)); }
+
+/* ---------- כרטיסים ---------- */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow); backdrop-filter: var(--glass); }
+.section { margin-top: 26px; }
+.section__head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.section__head h2 { font-size: 19px; }
+.section__head a { font-size: 14px; font-weight: 700; color: var(--accent); }
+[data-theme="photo-immersive"] .section__head a, [data-theme="playful-blocks"] .section__head a { color: var(--text); text-decoration: underline; }
+
+/* ---------- דשבורד ---------- */
+.greet h1 { font-size: 28px; }
+.greet p { margin-top: 4px; color: var(--muted); }
+.cover { position: relative; margin: 0 -16px; padding: 90px 20px 24px; min-height: 240px; border-radius: 0 0 var(--radius-lg) var(--radius-lg); background: linear-gradient(180deg, rgb(0 0 0 / .1), rgb(0 0 0 / .65)), var(--cover, linear-gradient(135deg, #1D3A30, #0E1714)); background-size: cover; background-position: center; color: #fff; overflow: hidden; }
+.cover h1 { font-size: 36px; font-weight: 300; line-height: 1.05; }
+.cover h1 b { font-weight: 700; }
+.cover p { margin-top: 8px; color: rgb(255 255 255 / .8); }
+.kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.kpi { padding: 16px; border-radius: var(--radius-lg); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); backdrop-filter: var(--glass); }
+.kpi b { display: block; font-family: var(--font-head); font-weight: var(--num-weight); font-size: 32px; line-height: 1.1; letter-spacing: -.5px; }
+.kpi span { font-size: 13.5px; font-weight: 600; color: var(--muted); }
+.kpi:first-child { grid-column: 1 / -1; background: var(--hero); color: var(--on-hero); border-color: transparent; }
+.kpi:first-child span { color: color-mix(in srgb, var(--on-hero) 72%, transparent); }
+.kpi:first-child b { font-size: 42px; }
+.kpis:has(.kpi:nth-child(4)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.kpis:has(.kpi:nth-child(4)) .kpi:not(:first-child) { padding: 14px 12px; }
+.kpis:has(.kpi:nth-child(4)) .kpi:not(:first-child) b { font-size: 28px; }
+[data-theme="playful-blocks"] .kpi:nth-child(1) { background: var(--tile-1); }
+[data-theme="playful-blocks"] .kpi:nth-child(2) { background: var(--tile-2); }
+[data-theme="playful-blocks"] .kpi:nth-child(3) { background: var(--tile-3); }
+[data-theme="playful-blocks"] .kpi:nth-child(4) { background: var(--tile-4); }
+[data-theme="playful-blocks"] .kpi span { color: color-mix(in srgb, var(--text) 70%, transparent); }
+[data-theme="soft-air"] .kpi b { font-size: 38px; }
+[data-theme="soft-air"] .kpi:first-child b { font-size: 52px; }
+.quick { display: flex; gap: 8px; overflow-x: auto; margin: 18px -16px 0; padding: 2px 16px 4px; scrollbar-width: none; }
+.quick::-webkit-scrollbar { display: none; }
+
+/* ---------- רשימות ---------- */
+.search { position: relative; margin-top: 4px; }
+.search input { width: 100%; height: 50px; padding: 0 46px 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); box-shadow: var(--shadow); backdrop-filter: var(--glass); outline: none; }
+.search input:focus { border-color: var(--accent); }
+.search .i { position: absolute; top: 14px; right: 16px; color: var(--muted); }
+.chips { display: flex; gap: 8px; overflow-x: auto; margin: 12px -16px 0; padding: 2px 16px 6px; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip-btn { display: inline-flex; align-items: center; gap: 6px; flex: none; height: 38px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 14px; font-weight: 700; color: var(--text); cursor: pointer; white-space: nowrap; backdrop-filter: var(--glass); }
+.chip-btn.on { color: var(--on-accent); background: var(--accent); border-color: transparent; }
+.chip-btn em { font-style: normal; font-size: 12px; opacity: .7; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+.toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+.toolbar small { color: var(--muted); font-weight: 600; }
+.seg-view { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--surface-2); }
+.seg-view button { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; font-size: 13.5px; font-weight: 700; color: var(--muted); cursor: pointer; }
+.seg-view button.on { color: var(--text); background: var(--surface); box-shadow: var(--shadow); }
+.seg-view .i { width: 18px; height: 18px; }
+
+.list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 12px; }
+.item { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 14px; border-radius: var(--radius-lg); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); backdrop-filter: var(--glass); cursor: pointer; }
+.item__av { display: grid; place-items: center; width: 46px; height: 46px; flex: none; border-radius: 14px; font-weight: 800; color: var(--text); background: var(--surface-2); overflow: hidden; }
+.item__av img { width: 100%; height: 100%; object-fit: cover; }
+[data-theme="bold-dark"] .item__av { border-radius: 50%; }
+.item__main { flex: 1; min-width: 0; }
+.item__main b { display: block; font-size: 16px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.item__main small { display: block; font-size: 13.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.item__end { display: grid; justify-items: end; gap: 6px; flex: none; }
+.item__end small { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+.money { font-family: var(--font-head); font-weight: 800; }
+
+.status { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 999px; font-size: 12.5px; font-weight: 800; white-space: nowrap; color: color-mix(in srgb, var(--c) 78%, var(--text)); background: color-mix(in srgb, var(--c) 16%, transparent); }
+.status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
+[data-theme="bold-dark"] .status { color: #fff; background: var(--c); }
+[data-theme="bold-dark"] .status::before { background: rgb(255 255 255 / .8); }
+
+.empty { padding: 40px 20px; text-align: center; border: 1.5px dashed var(--line); border-radius: var(--radius-lg); color: var(--muted); }
+.empty b { display: block; margin-bottom: 6px; font-size: 18px; color: var(--text); }
+
+/* לוח עמודות */
+.board { display: flex; gap: 12px; overflow-x: auto; margin: 14px -16px 0; padding: 2px 16px 10px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.board::-webkit-scrollbar { display: none; }
+.col { flex: none; width: 78%; max-width: 320px; scroll-snap-align: start; padding: 12px; border-radius: var(--radius-lg); background: var(--surface-2); }
+.col__head { display: flex; align-items: center; gap: 8px; margin: 2px 4px 12px; font-weight: 800; }
+.col__head em { margin-inline-start: auto; font-style: normal; font-size: 13px; color: var(--muted); }
+.col .item { padding: 12px; margin-bottom: 8px; box-shadow: none; }
+.col .empty { padding: 20px 10px; font-size: 14px; }
+
+/* ---------- כרטיס פרטים ---------- */
+.detail-hero { padding: 20px; margin-top: 6px; }
+.detail-hero h2 { font-size: 26px; }
+.detail-hero p { margin-top: 4px; color: var(--muted); }
+.statuses { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.statuses button { height: 38px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: transparent; font-weight: 700; font-size: 14px; cursor: pointer; }
+.statuses button.on { border-color: transparent; color: #fff; background: var(--c); }
+.actions { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; margin-top: 14px; }
+.action { display: grid; justify-items: center; gap: 4px; padding: 12px 6px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); font-size: 13px; font-weight: 700; box-shadow: var(--shadow); backdrop-filter: var(--glass); }
+.action .i { color: var(--accent); }
+[data-theme="photo-immersive"] .action .i, [data-theme="playful-blocks"] .action .i { color: var(--text); }
+.action--wa .i { color: #25D366 !important; }
+.fields { margin-top: 14px; padding: 4px 16px; }
+.fields div { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+.fields div:last-child { border-bottom: 0; }
+.fields dt { color: var(--muted); font-size: 14px; font-weight: 600; flex: none; }
+.fields dd { margin: 0; font-weight: 600; text-align: left; overflow-wrap: anywhere; }
+.fields dd.long { text-align: right; font-weight: 400; white-space: pre-line; }
+.fields img { max-width: 160px; border-radius: 12px; }
+
+/* ---------- טפסים ---------- */
+.form { display: grid; gap: 16px; margin-top: 8px; }
+.f { display: grid; gap: 7px; }
+.f > label, .f > span { font-size: 14px; font-weight: 700; color: var(--muted); }
+.f > label i { font-style: normal; color: var(--c-red); }
+.f input, .f textarea, .f select { width: 100%; min-height: 52px; padding: 12px 16px; border: 1.5px solid var(--line); border-radius: var(--radius); background: var(--surface); font-size: 17px; outline: none; backdrop-filter: var(--glass); }
+.f textarea { min-height: 96px; resize: vertical; }
+.f input:focus, .f textarea:focus, .f select:focus { border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent); }
+.f select option { color: #111; }
+.f .money-in { position: relative; }
+.f .money-in input { padding-left: 40px; }
+.f .money-in b { position: absolute; left: 16px; top: 14px; color: var(--muted); }
+.f .err { font-size: 13.5px; font-weight: 700; color: var(--c-red); }
+.f.bad input, .f.bad textarea, .f.bad select { border-color: var(--c-red); }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pills label { position: relative; display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 16px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--surface); font-weight: 700; cursor: pointer; backdrop-filter: var(--glass); }
+.pills input { position: absolute; opacity: 0; pointer-events: none; }
+.pills label:has(input:checked) { color: var(--on-accent); background: var(--accent); border-color: transparent; }
+.pills label.st:has(input:checked) { color: #fff; background: var(--c); }
+.switch { display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0 16px; border: 1.5px solid var(--line); border-radius: var(--radius); background: var(--surface); font-weight: 700; }
+.switch input { flex: none; width: 48px !important; height: 28px; min-height: 0 !important; padding: 0 !important; border: 0 !important; box-shadow: none !important; appearance: none; border-radius: 999px; background: var(--line); position: relative; cursor: pointer; transition: background .2s; }
+.switch input::after { content: ""; position: absolute; top: 3px; right: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: transform .2s; box-shadow: 0 1px 3px rgb(0 0 0 / .2); }
+.switch input:checked { background: var(--accent); }
+.switch input:checked::after { transform: translateX(-20px); }
+.photo-in { display: flex; align-items: center; gap: 12px; }
+.photo-in img { width: 72px; height: 72px; object-fit: cover; border-radius: 14px; }
+.savebar { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; display: flex; gap: 10px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--bg) 30%); }
+.savebar > * { flex: 1; }
+
+/* ---------- כפתורים ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 22px; border: 0; border-radius: 999px; font-weight: 800; font-size: 16px; cursor: pointer; white-space: nowrap; }
+.btn--primary { color: var(--on-accent); background: var(--accent); box-shadow: 0 10px 24px color-mix(in srgb, var(--accent) 35%, transparent); }
+.btn--ghost { color: var(--text); background: var(--surface); border: 1.5px solid var(--line); backdrop-filter: var(--glass); }
+.btn--danger { color: var(--c-red); background: transparent; border: 1.5px solid color-mix(in srgb, var(--c-red) 40%, transparent); }
+.btn--sm { min-height: 40px; padding: 0 16px; font-size: 14px; }
+.btn-row { display: flex; gap: 10px; margin-top: 18px; }
+.btn-row > * { flex: 1; }
+
+/* ---------- הגדרות ---------- */
+.set { padding: 16px; margin-top: 12px; display: grid; gap: 14px; }
+.set h3 { font-size: 17px; }
+.themes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.theme-card { display: grid; gap: 8px; padding: 12px; border: 2px solid var(--line); border-radius: var(--radius); background: var(--surface-2); cursor: pointer; text-align: right; }
+.theme-card.on { border-color: var(--accent); }
+.theme-card b { font-size: 14px; }
+.swatches { display: flex; gap: 4px; }
+.swatches i { width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgb(0 0 0 / .08); }
+
+/* ---------- הודעה ---------- */
+.toast { position: fixed; z-index: 60; left: 16px; right: 16px; bottom: calc(96px + env(safe-area-inset-bottom)); max-width: 460px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 18px; border-radius: 999px; color: #fff; background: #1C1B22; box-shadow: 0 12px 30px rgb(0 0 0 / .3); font-weight: 700; transform: translateY(20px); opacity: 0; pointer-events: none; transition: .2s; }
+.toast.on { transform: none; opacity: 1; pointer-events: auto; }
+.toast button { border: 0; background: none; color: #FFE14D; font-weight: 800; cursor: pointer; }
+
+/* ---------- כניסה ---------- */
+.login { min-height: 100vh; display: grid; place-items: center; padding: 20px; }
+.login .card { width: min(420px, 100%); padding: 28px 22px; display: grid; gap: 14px; text-align: center; }
+.login h1 { font-size: 30px; }
+.demo-note { margin-top: 14px; padding: 10px 14px; border-radius: var(--radius); font-size: 13.5px; background: color-mix(in srgb, var(--c-yellow) 16%, transparent); }
+
+/* ---------- מחשב: ניווט בצד ---------- */
+@media (min-width: 960px) {
+  .app { max-width: 1060px; padding: 0 32px 60px; margin-right: 260px; margin-left: auto; }
+  .nav, [data-theme="bold-dark"] .nav, [data-theme="soft-air"] .nav, [data-theme="photo-immersive"] .nav {
+    top: 16px; bottom: 16px; right: 16px; left: auto; width: 220px; max-width: none; margin: 0;
+    flex-direction: column; justify-content: flex-start; padding: 16px 12px; border: 1px solid var(--line); border-radius: var(--radius-lg);
+  }
+  .nav a, [data-theme="bold-dark"] .nav a, [data-theme="soft-air"] .nav a, [data-theme="photo-immersive"] .nav a { display: flex; grid-template-columns: none; place-content: initial; align-items: center; gap: 12px; height: 48px; padding: 0 14px; font-size: 15px; border-radius: 14px; }
+  .nav a span, [data-theme="bold-dark"] .nav a span, [data-theme="soft-air"] .nav a span, [data-theme="photo-immersive"] .nav a span { display: inline; }
+  .fab { bottom: 28px !important; left: 32px; }
+  .kpis { grid-template-columns: repeat(4, 1fr); }
+  .kpi:first-child { grid-column: auto; }
+  .list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .col { width: 300px; }
+  .savebar { right: 260px; }
+  .toast { bottom: 28px; }
+  .cover { margin: 0; border-radius: var(--radius-lg); }
+}
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+.cta { display: grid; gap: 10px; margin-top: 18px; }
+.cta__btn { justify-content: center; min-height: 58px; font-size: 18px; font-weight: 800; }
+.top__home { color: inherit; text-decoration: none; }
+
+
+/* שער קוד מקומי (אופליין) */
+.gate-note { font-size: 14px; }
+.login .f { text-align: right; }
+.login input { text-align: center; font-size: 20px; letter-spacing: 2px; }
+</style>
+<script>// מבנה המערכת. הפורמט המלא: library/blueprint-format.md
+window.BLUEPRINT = {
+  id: 'yesh-al-mi-livnot',
+  name: 'יש על מי לבנות · ניהול',
+  purpose: 'המשרד והמנהלים רואים את אותה תמונה: כל פרויקט, מי שילם לנו, למי שילמנו, וכמה עוד נשאר.',
+  owner: 'בני',
+  style: 'clean-pro',
+  styleOptions: ['clean-pro', 'bold-dark', 'soft-air'],
+  brand: { accent: '#BD9755', logo: 'data:image/png;base64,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' },
+  styleAccents: { 'clean-pro': '#1D252E', 'soft-air': '#1D252E', 'bold-dark': '#BD9755' },
+  cover: '',
+
+
+  extraNav: [{ view: 'balances', label: 'יתרות', icon: 'chart' }],
+  navAlways: true, // הסרגל מופיע גם בתוך טפסים, כדי שתמיד אפשר לחזור לדף הבית
+  nav: [{ href: '#/', icon: 'home', label: 'דף הבית', key: 'home' }, { href: '#/t/customers', icon: 'users', label: 'לקוחות', key: 'customers' }, { href: '#/x/overview', icon: 'chart', label: 'סקירה', key: 'x-overview' }, { href: '#/x/dividend', icon: 'folder', label: 'דיבידנד', key: 'x-dividend' }],
+
+  tables: [
+    {
+      id: 'projects', label: 'פרויקטים', item: 'פרויקט', icon: 'wrench', gender: 'm',
+      title: 'name', subtitle: 'address', status: 'stage', date: 'end', money: 'contract',
+      board: true,
+      fields: [
+        { id: 'name', label: 'שם הפרויקט', type: 'text', required: true },
+        { id: 'customer', label: 'לקוח', type: 'relation', table: 'customers', required: true },
+        { id: 'address', label: 'כתובת', type: 'text' },
+        { id: 'kind', label: 'סוג עבודה', type: 'select', options: ['שיפוץ', 'תוספת בנייה', 'הרחבה', 'שיפוץ חוץ'] },
+        { id: 'stage', label: 'שלב', type: 'status', options: [
+          { v: 'לפני התחלה', color: 'blue' },
+          { v: 'בביצוע', color: 'yellow' },
+          { v: 'תקוע', color: 'red' },
+          { v: 'גמר', color: 'teal' },
+          { v: 'נמסר', color: 'green', done: true }
+        ] },
+        { id: 'manager', label: 'מנהל אחראי', type: 'select', options: ['בני', 'מנהל שני'] },
+        { id: 'start', label: 'תאריך התחלה', type: 'date' },
+        { id: 'end', label: 'תאריך מסירה מתוכנן', type: 'date' },
+        { id: 'contract', label: 'סכום החוזה', type: 'money' },
+        { id: 'main_sub', label: 'קבלן משנה על כל העבודה', type: 'relation', table: 'subs' },
+        { id: 'photo', label: 'תמונה מהשטח', type: 'photo' },
+        { id: 'notes', label: 'הערות', type: 'longtext' }
+      ]
+    },
+    {
+      id: 'payments_in', noLate: true, label: 'תשלומים מלקוחות', item: 'תשלום', icon: 'wallet', gender: 'm',
+      title: 'for', subtitle: 'project', status: 'approval', date: 'date', money: 'amount',
+      board: true,
+      fields: [
+        { id: 'project', label: 'פרויקט', type: 'relation', table: 'projects', required: true },
+        { id: 'for', label: 'עבור מה', type: 'text', required: true },
+        { id: 'amount', label: 'סכום', type: 'money', required: true },
+        { id: 'date', label: 'תאריך קבלת התשלום', type: 'date', required: true },
+        { id: 'method', label: 'אמצעי תשלום', type: 'select', options: ['העברה בנקאית', 'צ׳ק', 'מזומן', 'אשראי'] },
+        { id: 'approval', label: 'מצב התשלום', type: 'status', options: [
+          { v: 'ממתין לאישור', color: 'yellow' },
+          { v: 'אושר', color: 'green', done: true },
+          { v: 'נדחה', color: 'gray', done: true }
+        ] },
+        { id: 'photo', label: 'צילום צ׳ק או אסמכתא', type: 'photo' },
+        { id: 'milestone', label: 'שלב בסדר התשלומים', type: 'relation', table: 'schedule' },
+        { id: 'adj', label: 'תוספת ששולמה', type: 'relation', table: 'adjustments' },
+        { id: 'notes', label: 'הערות', type: 'longtext' }
+      ]
+    },
+    {
+      id: 'customers', label: 'לקוחות ולידים', item: 'לקוח', icon: 'users', gender: 'm',
+      title: 'name', subtitle: 'city', status: 'stage',
+      board: true,
+      fields: [
+        { id: 'name', label: 'שם', type: 'text', required: true },
+        { id: 'idnum', label: 'תעודת זהות', type: 'idnum', required: true },
+        { id: 'phone', label: 'פלאפון', type: 'phone', required: true },
+        { id: 'email', label: 'מייל', type: 'email' },
+        { id: 'address', label: 'כתובת (רחוב ומספר)', type: 'text', required: true },
+        { id: 'apt', label: 'מספר דירה (או "בית פרטי")', type: 'text', required: true },
+        { id: 'city', label: 'עיר', type: 'text', required: true },
+        { id: 'source', label: 'הגיע מ', type: 'select', options: ['המלצה', 'פייסבוק', 'אתר', 'שלט באתר בנייה', 'אחר'] },
+        { id: 'stage', label: 'שלב', type: 'status', options: [
+          { v: 'ליד חדש', color: 'red' },
+          { v: 'בשיחה', color: 'yellow' },
+          { v: 'נשלחה הצעה', color: 'blue' },
+          { v: 'לקוח פעיל', color: 'green', done: true },
+          { v: 'לא רלוונטי', color: 'gray', done: true }
+        ] },
+        { id: 'notes', label: 'הערות', type: 'longtext' }
+      ]
+    },
+    {
+      id: 'adjustments', noLate: true, label: 'תוספות וזיכויים', item: 'שינוי', icon: 'star', gender: 'm',
+      title: 'what', subtitle: 'project', status: 'status', date: 'date', money: 'amount',
+      fields: [
+        { id: 'project', label: 'פרויקט', type: 'relation', table: 'projects', required: true },
+        { id: 'side', label: 'מול מי', type: 'select', options: ['מול הלקוח', 'מול קבלן או ספק'] },
+        { id: 'sub', label: 'קבלן או ספק (אם מולו)', type: 'relation', table: 'subs' },
+        { id: 'kind', label: 'סוג', type: 'select', options: ['תוספת', 'זיכוי'] },
+        { id: 'what', label: 'על מה', type: 'text', required: true },
+        { id: 'amount', label: 'סכום', type: 'money', required: true },
+        { id: 'date', label: 'תאריך', type: 'date' },
+        { id: 'status', label: 'סטטוס', type: 'status', options: [
+          { v: 'הוצע', color: 'blue' },
+          { v: 'מאושר', color: 'green', done: true },
+          { v: 'בוטל', color: 'gray', done: true }
+        ] },
+        { id: 'notes', label: 'הערות', type: 'longtext' }
+      ]
+    },
+    {
+      id: 'schedule', noLate: true, inlineOnly: true, label: 'סדר תשלומים', item: 'שלב תשלום', icon: 'list', gender: 'm',
+      title: 'what', subtitle: 'project', money: 'amount',
+      fields: [
+        { id: 'project', label: 'פרויקט', type: 'relation', table: 'projects', required: true },
+        { id: 'n', label: 'מספר בסדר', type: 'number' },
+        { id: 'what', label: 'על מה התשלום', type: 'text', required: true },
+        { id: 'amount', label: 'סכום', type: 'money', required: true },
+        { id: 'sub_amount', label: 'מתוך זה, כמה לקבלן משנה', type: 'money' },
+        { id: 'sub', label: 'איזה קבלן משנה (אם ריק: הקבלן משנה של כל העבודה)', type: 'relation', table: 'subs' },
+        { id: 'notes', label: 'הערות', type: 'longtext' }
+      ]
+    },
+    {
+      id: 'subs', label: 'קבלני משנה וספקים', item: 'קבלן', icon: 'users', gender: 'm',
+      title: 'name', subtitle: 'trade', status: 'kind',
+      fields: [
+        { id: 'name', label: 'שם', type: 'text', required: true },
+        { id: 'kind', label: 'סוג', type: 'select', options: ['קבלן משנה', 'ספק'] },
+        { id: 'trade', label: 'תחום', type: 'text' },
+        { id: 'phone', label: 'טלפון', type: 'phone' },
+        { id: 'notes', label: 'הערות', type: 'longtext' }
+      ]
+    },
+    {
+      id: 'sub_deals', label: 'הסכמים עם קבלנים', item: 'הסכם', icon: 'file', gender: 'm',
+      title: 'what', subtitle: 'sub', status: 'status', money: 'agreed',
+      fields: [
+        { id: 'sub', label: 'קבלן או ספק', type: 'relation', table: 'subs', required: true },
+        { id: 'project', label: 'פרויקט', type: 'relation', table: 'projects', required: true },
+        { id: 'what', label: 'על מה סיכמנו', type: 'text', required: true },
+        { id: 'agreed', label: 'הסכום שסוכם', type: 'money', required: true },
+        { id: 'status', label: 'סטטוס', type: 'status', options: [
+          { v: 'בעבודה', color: 'yellow' },
+          { v: 'הסתיים', color: 'green', done: true }
+        ] },
+        { id: 'notes', label: 'הערות', type: 'longtext' }
+      ]
+    },
+    {
+      id: 'payments_out', noLate: true, label: 'תשלומים לקבלנים וספקים', item: 'תשלום', icon: 'wallet', gender: 'm',
+      title: 'for', subtitle: 'sub', date: 'date', money: 'amount',
+      fields: [
+        { id: 'sub', label: 'קבלן או ספק', type: 'relation', table: 'subs', required: true },
+        { id: 'project', label: 'פרויקט', type: 'relation', table: 'projects', required: true },
+        { id: 'for', label: 'עבור מה', type: 'text', required: true },
+        { id: 'amount', label: 'סכום', type: 'money', required: true },
+        { id: 'date', label: 'תאריך התשלום', type: 'date', required: true },
+        { id: 'method', label: 'אמצעי תשלום', type: 'select', options: ['העברה בנקאית', 'צ׳ק', 'מזומן', 'אשראי'] },
+        { id: 'photo', label: 'צילום קבלה או חשבונית', type: 'photo' },
+        { id: 'milestone', label: 'מתוך שלב תשלום של הלקוח', type: 'relation', table: 'schedule' },
+        { id: 'notes', label: 'הערות', type: 'longtext' }
+      ]
+    },
+    {
+      id: 'tasks', label: 'משימות', item: 'משימה', icon: 'list', gender: 'f',
+      title: 'what', subtitle: 'project', status: 'status', date: 'due',
+      board: true,
+      fields: [
+        { id: 'what', label: 'מה צריך לעשות', type: 'text', required: true },
+        { id: 'project', label: 'פרויקט', type: 'relation', table: 'projects' },
+        { id: 'who', label: 'באחריות', type: 'select', options: ['בני', 'מנהל שני', 'משרד'] },
+        { id: 'due', label: 'עד מתי', type: 'date' },
+        { id: 'status', label: 'סטטוס', type: 'status', options: [
+          { v: 'לביצוע', color: 'red' },
+          { v: 'בטיפול', color: 'yellow' },
+          { v: 'בוצע', color: 'green', done: true }
+        ] },
+        { id: 'notes', label: 'הערות', type: 'longtext' }
+      ]
+    },
+    {
+      id: 'withdrawals', noLate: true, inlineOnly: true, label: 'משיכות של השותפים', item: 'משיכה', icon: 'wallet', gender: 'f',
+      title: 'kind', subtitle: 'who', date: 'date', money: 'amount',
+      fields: [
+        { id: 'who', label: 'מי משך', type: 'select', options: ['בני', 'חיים'], required: true },
+        { id: 'kind', label: 'מה זה', type: 'select', options: ['משכורת', 'דיבידנד'], required: true },
+        { id: 'amount', label: 'סכום', type: 'money', required: true },
+        { id: 'date', label: 'מתי', type: 'date', required: true },
+        { id: 'method', label: 'איך התקבל', type: 'select', options: ['העברה בנקאית', 'צ׳ק', 'מזומן'], required: true },
+        { id: 'notes', label: 'הערות', type: 'longtext' }
+      ]
+    }
+  ],
+
+  dashboard: {
+    quick: false,
+    cta: [
+      { href: '#/x/newclient', label: 'לקוח חדש / פרויקט חדש', icon: 'plus' },
+    ],
+    kpis: [],
+  },
+
+  automations: [
+    { label: 'לקוח חדש במסך אחד, עם כל פרטי החובה (ת"ז, כתובת, דירה, טלפון), סכום הפרויקט וסדר התשלומים עם V. בכרטיס מסמנים V ליד כל תשלום שהתקבל, ומוסיפים תוספות', status: 'פעיל' },
+    { label: 'תשלום מלקוח נשמר כ"אושר" ונכנס מיד ליתרות', status: 'פעיל' },
+    { label: 'מסך יתרות: לכל פרויקט כמה התקבל וכמה נשאר לגבות, ולכל קבלן כמה שולם וכמה נשאר', status: 'פעיל' },
+    { label: 'תוספות וזיכויים בסטטוס "מאושר" נכנסים לבד לסך הכל של הפרויקט וליתרה, ומופיעים בכרטיס הלקוח והקבלן', status: 'פעיל' },
+    { label: 'ייצוא של כל רשימה לאקסל בלחיצה', status: 'פעיל' },
+    { label: 'סיכום חודשי במייל: מה התקבל, מה שולם, מה פתוח', status: 'בהמשך' }
+  ],
+
+  publicForms: [],
+
+  samples: {}
+};
+</script>
+</head>
+<body>
+<div id="app"></div>
+<script>// "יש על מי לבנות" — גרסה אופליין לגמרי, בלי ענן.
+// הנתונים נשמרים רק על המכשיר הזה (localStorage). אין חיבור לרשת, אין כניסה עם מייל.
+// קוד כניסה מקומי וקוד דיבידנד נפרד נשמרים כגיבוב SHA-256 בלבד.
+(function () {
+  'use strict';
+  const BP = window.BLUEPRINT;
+  const APP_VER = ((document.querySelector('script[src*="app.js?v="]') || {}).src || '').split('v=')[1] || '';
+  const Q = new URLSearchParams(location.search);
+  const STORE_KEY = 'yesh-offline:' + BP.id;
+  const ENTRY_KEY = STORE_KEY + ':entry-code';
+  const DIV_KEY = STORE_KEY + ':dividend-code';
+  const root = document.getElementById('app');
+  let entryUnlocked = false;
+  let dividendUnlocked = false;
+
+  // ---------- גיבוב SHA-256 (בלי תלות ברשת או ב-crypto.subtle) ----------
+  function sha256(ascii) {
+    const rr = (v, a) => (v >>> a) | (v << (32 - a));
+    const maxWord = Math.pow(2, 32);
+    const result = [];
+    const words = [];
+    const bitLen = ascii.length * 8;
+    let hash = sha256.h = sha256.h || [];
+    const k = sha256.k = sha256.k || [];
+    let primeCounter = k.length;
+    const isComposite = {};
+    for (let candidate = 2; primeCounter < 64; candidate++) {
+      if (!isComposite[candidate]) {
+        for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+        hash[primeCounter] = (Math.pow(candidate, 0.5) * maxWord) | 0;
+        k[primeCounter++] = (Math.pow(candidate, 1 / 3) * maxWord) | 0;
+      }
+    }
+    ascii += '\x80';
+    while (ascii.length % 64 - 56) ascii += '\x00';
+    for (let i = 0; i < ascii.length; i++) {
+      const j = ascii.charCodeAt(i);
+      if (j >> 8) return null; // קלט חייב להיות בתים (UTF-8 מקודד מראש)
+      words[i >> 2] |= j << ((3 - i) % 4) * 8;
+    }
+    words[words.length] = (bitLen / maxWord) | 0;
+    words[words.length] = bitLen;
+    for (let j = 0; j < words.length;) {
+      const w = words.slice(j, j += 16);
+      const oldHash = hash;
+      hash = hash.slice(0, 8);
+      for (let i = 0; i < 64; i++) {
+        const w15 = w[i - 15], w2 = w[i - 2];
+        const a = hash[0], e = hash[4];
+        const temp1 = hash[7]
+          + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25))
+          + ((e & hash[5]) ^ (~e & hash[6]))
+          + k[i]
+          + (w[i] = i < 16 ? w[i] : (w[i - 16]
+            + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3))
+            + w[i - 7]
+            + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))) | 0);
+        const temp2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+        hash = [(temp1 + temp2) | 0].concat(hash);
+        hash[4] = (hash[4] + temp1) | 0;
+      }
+      for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+    }
+    for (let i = 0; i < 8; i++) {
+      for (let j = 3; j + 1; j--) {
+        const b = (hash[i] >> (j * 8)) & 255;
+        result.push((b < 16 ? '0' : '') + b.toString(16));
+      }
+    }
+    return result.join('');
+  }
+  const hashCode = code => sha256(unescape(encodeURIComponent(String(code))));
+  const storedHash = key => { try { return localStorage.getItem(key) || ''; } catch { return ''; } };
+  const saveHash = (key, code) => { try { localStorage.setItem(key, hashCode(code)); return true; } catch { return false; } };
+
+  const THEMES = {
+    'clean-pro': { label: 'נקי ומקצועי', sw: ['#F4F5F7', '#FFFFFF', '#111827', '#2563EB'] },
+    'bold-dark': { label: 'כהה ונועז', sw: ['#0C0C0F', '#18181D', '#F4F4F6', '#FFE14D'] },
+    'soft-air': { label: 'רך ואוורירי', sw: ['#EEECF5', '#FFFFFF', '#1F1C2E', '#5B5BD6'] },
+    'photo-immersive': { label: 'חווייתי ותמונתי', sw: ['#0E1714', '#1D3A30', '#F3F6F4', '#FFFFFF'] },
+    'playful-blocks': { label: 'צבעוני ושמח', sw: ['#FFF9EF', '#FFE48A', '#E3DAFF', '#1C1B1F'] },
+    'school-soft': { label: 'סגול ורך', sw: ['#F3F1FB', '#FFFFFF', '#1E1B3A', '#6C4CF1'] }
+  };
+  // מין דקדוקי של פריט בטבלה: gender: 'f' או 'm' ב-blueprint.js. בלי הגדרה, ניחוש לפי האות האחרונה (ה = נקבה)
+  const fem = t => (t && t.gender) ? t.gender === 'f' : /ה$/.test((t && t.item) || '');
+  const g = (t, m, f) => (fem(t) ? f : m);
+
+  // ---------- אייקונים ----------
+  const ICONS = {
+    home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+    users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.2 14.6A6.5 6.5 0 0 1 21.5 20"/>',
+    wrench: '<path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17l3 3 5.2-5.2a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.5-2.5z"/>',
+    calendar: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    box: '<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>',
+    wallet: '<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M16 13h2M3 10h18"/>',
+    list: '<path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>',
+    file: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/>',
+    star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+    settings: '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+    phone: '<path d="M5 4h3l1.5 4.5-2 1.2a11 11 0 0 0 6.8 6.8l1.2-2L20 16v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+    chat: '<path d="M4 12a8 8 0 1 1 3.3 6.5L4 20l1.3-3.5A7.9 7.9 0 0 1 4 12z"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/>',
+    edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/>',
+    trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+    back: '<path d="M9 6l6 6-6 6"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    board: '<rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="10" rx="1.5"/><rect x="17" y="4" width="4" height="13" rx="1.5"/>',
+    rows: '<rect x="3" y="4" width="18" height="5" rx="1.5"/><rect x="3" y="11" width="18" height="5" rx="1.5"/><path d="M3 20h18"/>',
+    download: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+    map: '<path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/>',
+    camera: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+    structure: '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="8.5" y="14" width="7" height="7" rx="2"/><path d="M6.5 10v2h11v-2M12 12v2"/>'
+  };
+  const icon = (n, cls = '') => `<svg class="i ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n] || ICONS.list}</svg>`;
+
+  // ---------- כלים ----------
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
+  const digits = s => String(s || '').replace(/\D/g, '');
+  // בדיקת ספרת ביקורת של תעודת זהות ישראלית
+  const validTz = s => { const d = digits(s).padStart(9, '0'); if (d.length !== 9) return false; let t = 0; for (let i = 0; i < 9; i++) { let x = +d[i] * (i % 2 + 1); t += x > 9 ? x - 9 : x; } return t % 10 === 0; };
+  const intl = s => { let d = digits(s); if (d.startsWith('972')) return d; if (d.startsWith('0')) d = d.slice(1); return '972' + d; };
+  const money = n => (n === '' || n == null || isNaN(+n)) ? '' : new Intl.NumberFormat('he-IL', { style: 'currency', currency: 'ILS', maximumFractionDigits: 0 }).format(+n);
+  const dayStart = d => { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; };
+  const dayDiff = iso => Math.round((dayStart(iso) - dayStart(new Date())) / 864e5);
+  function relDay(iso) {
+    const d = new Date(iso);
+    if (isNaN(d)) return '';
+    const diff = dayDiff(d);
+    if (diff === 0) return 'היום';
+    if (diff === 1) return 'מחר';
+    if (diff === -1) return 'אתמול';
+    return d.toLocaleDateString('he-IL', { weekday: 'short', day: 'numeric', month: 'short' });
+  }
+  const timeOf = iso => new Date(iso).toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' });
+  const pad = n => String(n).padStart(2, '0');
+  const toLocalInput = iso => { const d = new Date(iso); if (isNaN(d)) return ''; return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+  function resolveSampleDate(v, type) {
+    if (typeof v !== 'string') return v;
+    const m = v.match(/^(today|[+-]\d+d)(?:\s+(\d{1,2}):(\d{2}))?$/);
+    if (!m) return v;
+    const d = new Date();
+    if (m[1] !== 'today') d.setDate(d.getDate() + parseInt(m[1], 10));
+    if (m[2]) d.setHours(+m[2], +m[3], 0, 0); else d.setHours(9, 0, 0, 0);
+    return type === 'date' ? `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}` : d.toISOString();
+  }
+  function onColor(hex) {
+    const h = String(hex || '').replace('#', '');
+    if (h.length < 6) return '#ffffff';
+    const [r, g, b] = [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(c => (c <= .03928 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4));
+    return (0.2126 * r + 0.7152 * g + 0.0722 * b) > 0.45 ? '#111111' : '#ffffff';
+  }
+  const initials = s => String(s || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('');
+  const T = id => BP.tables.find(t => t.id === id);
+  const F = (t, id) => t.fields.find(f => f.id === id);
+  const statusField = t => t.status ? F(t, t.status) : t.fields.find(f => f.type === 'status');
+  const optList = f => (f.options || []).map(o => (typeof o === 'string' ? { v: o } : o));
+  const optColor = (f, v) => { const o = optList(f).find(x => x.v === v); return `var(--c-${(o && o.color) || 'gray'})`; };
+  // סטטוס "סגור": מסומן done בקובץ המבנה, ואם לא, לפי המילים המקובלות
+  const isDone = (f, v) => { if (!f || !v) return false; const o = optList(f).find(x => x.v === v); if (o && 'done' in o) return Boolean(o.done); return /הושלמ|הושלם|נסגר|סגור|שולם|בוטל|הסתיים|בוצע/.test(v); };
+
+  // ---------- נתונים: רק על המכשיר הזה ----------
+  let DB = { rows: {}, settings: {} };
+  let READY = false;
+  const ROLE = ''; // אופליין: אין תפקידים
+
+  const emptyRows = () => Object.fromEntries(BP.tables.map(t => [t.id, []]));
+  const Local = {
+    load() {
+      try {
+        const s = JSON.parse(localStorage.getItem(STORE_KEY));
+        if (s && s.rows) { for (const t of BP.tables) if (!Array.isArray(s.rows[t.id])) s.rows[t.id] = []; s.settings = s.settings || {}; return s; }
+      } catch { /* מתחילים ריק */ }
+      const s = { rows: emptyRows(), settings: {} };
+      Local.persist(s);
+      return s;
+    },
+    persist(s = DB) {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(s)); return true; } catch { return false; }
+    }
+  };
+
+  const api = {
+    async save(tableId, row) {
+      const now = new Date().toISOString();
+      const list = DB.rows[tableId] || (DB.rows[tableId] = []);
+      const existing = list.find(r => r.id === row.id);
+      const clean = { ...row, updated_at: now };
+      if (!clean.id) clean.id = uid();
+      if (!existing) clean.created_at = clean.created_at || now;
+      delete clean._sample;
+      const before = existing ? { ...existing } : null;
+      if (existing) Object.assign(existing, clean); else list.unshift(clean);
+      if (!Local.persist()) {
+        if (existing) Object.assign(existing, before); else DB.rows[tableId] = list.filter(r => r.id !== clean.id);
+        throw new Error('אין מקום לשמור על המכשיר. כדאי לעשות גיבוי לקובץ ולמחוק קבצים גדולים, או לצלם שוב בקטן יותר.');
+      }
+      for (const fn of saveHooks) { try { await fn(tableId, clean, helpers); } catch (e) { console.error(e); } }
+      return clean;
+    },
+    async remove(tableId, id) {
+      const gone = (DB.rows[tableId] || []).find(r => r.id === id);
+      DB.rows[tableId] = (DB.rows[tableId] || []).filter(r => r.id !== id);
+      Local.persist();
+      if (gone) for (const fn of saveHooks) { try { await fn(tableId, gone, helpers, 'remove'); } catch (e) { console.error(e); } }
+    },
+    async saveSettings(patch) {
+      Object.assign(DB.settings, patch);
+      Local.persist();
+    },
+    async uploadFile(file) {
+      if (file.type.startsWith('image/')) return shrink(file, 900);
+      if (file.size > 1.5e6) throw new Error('הקובץ גדול מדי לשמירה על המכשיר. אפשר לשמור קובץ עד 1.5MB, או לצלם את המסמך כתמונה.');
+      return new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = () => rej(new Error('לא הצלחנו לקרוא את הקובץ. נסו שוב.')); fr.readAsDataURL(file); });
+    },
+    async uploadPhoto(file) { return shrink(file, 900); }
+  };
+
+  function shrink(file, max) {
+
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => {
+        const k = Math.min(1, max / Math.max(img.width, img.height));
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width * k);
+        c.height = Math.round(img.height * k);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(img.src);
+        resolve(c.toDataURL('image/jpeg', 0.82));
+      };
+      img.onerror = () => reject(new Error('לא הצלחנו לקרוא את התמונה. נסו לצלם שוב.'));
+      img.src = URL.createObjectURL(file);
+    });
+  }
+
+  // ---------- ערכת נושא ----------
+  function applyTheme() {
+    const theme = Q.get('theme') || DB.settings.theme || BP.style || 'clean-pro';
+    document.documentElement.dataset.theme = THEMES[theme] ? theme : 'clean-pro';
+    const accent = DB.settings.accent || BP.styleAccents?.[theme] || BP.brand?.accent;
+    const st = document.documentElement.style;
+    if (accent) { st.setProperty('--accent', accent); st.setProperty('--on-accent', onColor(accent)); }
+    else { st.removeProperty('--accent'); st.removeProperty('--on-accent'); }
+    if (BP.cover) st.setProperty('--cover', `url("${BP.cover}")`);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+  }
+
+  // ---------- תצוגת ערכים ----------
+  const titleOf = (t, r) => (r && r[t.title]) || '(ללא שם)';
+  function display(t, f, v) {
+    if (v === '' || v == null) return '';
+    switch (f.type) {
+      case 'money': return money(v);
+      case 'date': return relDay(v);
+      case 'datetime': return `${relDay(v)}, ${timeOf(v)}`;
+      case 'checkbox': return v ? 'כן' : 'לא';
+      case 'file': return 'קובץ מצורף';
+      case 'relation': { const rt = T(f.table); const r = (DB.rows[f.table] || []).find(x => x.id === v); return r ? titleOf(rt, r) : ''; }
+      default: return String(v);
+    }
+  }
+  const statusChip = (f, v) => v ? `<span class="status" style="--c:${optColor(f, v)}">${esc(v)}</span>` : '';
+
+  function itemHtml(t, r, compact) {
+    const sf = statusField(t);
+    const sub = t.subtitle ? display(t, F(t, t.subtitle), r[t.subtitle]) : '';
+    const df = t.date ? F(t, t.date) : null;
+    const mf = t.money ? F(t, t.money) : null;
+    const photoF = t.fields.find(f => f.type === 'photo');
+    const av = photoF && r[photoF.id] ? `<img src="${esc(r[photoF.id])}" alt="">` : esc(initials(titleOf(t, r)));
+    const when = df && r[df.id] ? display(t, df, r[df.id]) : '';
+    const late = !t.noLate && df && r[df.id] && dayDiff(r[df.id]) < 0 && sf && !isDone(sf, r[sf.id]);
+    return `<a class="item" href="#/t/${t.id}/${esc(r.id)}">
+      ${compact ? '' : `<span class="item__av">${av}</span>`}
+      <span class="item__main"><b>${esc(titleOf(t, r))}</b>${sub ? `<small>${esc(sub)}</small>` : ''}${compact && when ? `<small>${esc(when)}</small>` : ''}</span>
+      <span class="item__end">${!compact && sf ? statusChip(sf, r[sf.id]) : ''}${mf && r[mf.id] ? `<span class="money ltr">${esc(money(r[mf.id]))}</span>` : ''}${!compact && when ? `<small style="${late ? 'color:var(--c-red)' : ''}">${esc(when)}</small>` : ''}</span>
+    </a>`;
+  }
+
+  // ---------- ניווט ----------
+  function parseRoute() {
+    const raw = location.hash.replace(/^#\/?/, '');
+    const [path, query] = raw.split('?');
+    const parts = path.split('/').filter(Boolean);
+    return { parts, params: new URLSearchParams(query || '') };
+  }
+  const extraNav = () => (BP.extraNav || []).slice(0, 1);
+  const navTables = () => BP.tables.slice(0, 3 - extraNav().length);
+  function navHtml(active) {
+    const items = BP.nav ? BP.nav : [{ href: '#/', icon: 'home', label: 'בית', key: 'home' }]
+      .concat(navTables().map(t => ({ href: `#/t/${t.id}`, icon: t.icon || 'list', label: t.label, key: t.id })))
+      .concat(extraNav().map(n => ({ href: `#/x/${n.view}`, icon: n.icon || 'chart', label: n.label, key: 'x-' + n.view })))
+      .concat(BP.tables.length > navTables().length ? [{ href: '#/more', icon: 'list', label: 'עוד', key: 'more' }] : [])
+      .concat([{ href: '#/settings', icon: 'settings', label: 'הגדרות', key: 'settings' }]);
+    return `<nav class="nav" aria-label="ניווט">${items.map(i => `<a href="${i.href}" class="${i.key === active ? 'on' : ''}" aria-label="${esc(i.label)}">${icon(i.icon)}<span>${esc(i.label)}</span></a>`).join('')}</nav>`;
+  }
+  const topHtml = (title, sub, back) => `<header class="top">
+      ${back ? `<a class="icon-btn" href="${back}" aria-label="חזרה">${icon('back')}</a>` : ''}
+      <div class="top__title"><h1>${back ? esc(title) : `<a href="#/" class="top__home">${esc(title)}</a>`}</h1>${sub ? `<small>${esc(sub)}</small>` : ''}</div>
+      ${back ? '' : `<a class="icon-btn gear" href="#/settings" aria-label="הגדרות">${icon('settings')}</a>`}
+    </header>`;
+  const fabHtml = t => t ? `<a class="fab" href="#/t/${t.id}/new">${icon('plus')}${esc(t.item)} חדש${/ה$/.test(t.item) ? 'ה' : ''}</a>` : '';
+
+  // ---------- מסכים ----------
+  const views = {};
+  const ui = { search: {}, filter: {}, mode: {} };
+
+  views.home = () => {
+    const name = DB.settings.owner || BP.owner || '';
+    const hour = new Date().getHours();
+    const hello = hour < 12 ? 'בוקר טוב' : hour < 17 ? 'צהריים טובים' : 'ערב טוב';
+    const dash = BP.dashboard || {};
+    const kpis = (dash.kpis || []).slice(0, 4).map(k => `<div class="kpi"><b class="${k.sum ? 'ltr' : ''}">${esc(kpiValue(k))}</b><span>${esc(k.label)}</span></div>`).join('');
+    const focusT = dash.focus ? T(dash.focus.table) : null;
+    const focusRows = focusT ? filterWhere(DB.rows[focusT.id] || [], dash.focus.where).slice(0, 4) : [];
+    const up = dash.upcoming ? T(dash.upcoming.table) : null;
+    const upRows = up ? (DB.rows[up.id] || []).filter(r => { const d = r[dash.upcoming.field]; if (!d) return false; const dd = dayDiff(d); return dd >= 0 && dd <= (dash.upcoming.days || 7); }).sort((a, b) => new Date(a[dash.upcoming.field]) - new Date(b[dash.upcoming.field])).slice(0, 6) : [];
+    const theme = document.documentElement.dataset.theme;
+    const header = theme === 'photo-immersive'
+      ? `<div class="cover"><h1>${esc(hello)},<br><b>${esc(name)}</b></h1><p>${esc(DB.settings.name || BP.name)}</p></div>`
+      : `<div class="greet"><h1>${esc(hello)}${name ? ', ' + esc(name) : ''}</h1><p>${esc(new Date().toLocaleDateString('he-IL', { weekday: 'long', day: 'numeric', month: 'long' }))}</p></div>`;
+    if (dash.minimal) return `${topHtml(DB.settings.name || BP.name)}
+      ${header}
+      <div class="cta">${(dash.cta || []).map((c, i) => `<a class="btn btn--primary cta__btn" href="${esc(c.href)}">${icon(c.icon || 'plus')}${esc(c.label)}</a>`).join('')}</div>`;
+    return `${theme === 'photo-immersive' ? '' : topHtml(DB.settings.name || BP.name)}
+      ${header}
+      ${(dash.cta || []).length ? `<div class="cta">${dash.cta.map((c, i) => `<a class="btn btn--primary cta__btn" href="${esc(c.href)}">${icon(c.icon || 'plus')}${esc(c.label)}</a>`).join('')}</div>` : ''}
+      ${kpis ? `<div class="kpis">${kpis}</div>` : ''}
+      ${dash.quick === false ? '' : `<div class="quick">${BP.tables.map(t => `<a class="chip-btn" href="#/t/${t.id}/new">${icon('plus')}${esc(t.item)}</a>`).join('')}</div>`}
+      ${focusT ? `<section class="section"><div class="section__head"><h2>${esc(dash.focus.label || 'מחכה לטיפול')}</h2><a href="#/t/${focusT.id}">הכל</a></div>
+        <div class="list">${focusRows.length ? focusRows.map(r => itemHtml(focusT, r)).join('') : `<div class="empty"><b>אין כרגע מה לטפל</b>הכל מטופל. כל הכבוד.</div>`}</div></section>` : ''}
+      ${up ? `<section class="section"><div class="section__head"><h2>בימים הקרובים</h2><a href="#/t/${up.id}">הכל</a></div>
+        <div class="list">${upRows.length ? upRows.map(r => itemHtml(up, r)).join('') : `<div class="empty"><b>היומן פנוי</b>אין כלום ב-${dash.upcoming.days || 7} הימים הקרובים.</div>`}</div></section>` : ''}`;
+  };
+
+  function filterWhere(rows, where) {
+    if (!where) return rows;
+    return rows.filter(r => Object.entries(where).every(([f, v]) => (Array.isArray(v) ? v.includes(r[f]) : r[f] === v)));
+  }
+  function kpiValue(k) {
+    let rows = filterWhere(DB.rows[k.table] || [], k.count && typeof k.count === 'object' ? k.count : k.where);
+    if (k.period) {
+      const t = T(k.table);
+      const now = new Date();
+      const when = r => new Date(r[t.date] || r.created_at);
+      if (k.period === 'today') rows = rows.filter(r => dayDiff(when(r)) === 0);
+      if (k.period === 'week') rows = rows.filter(r => { const d = dayDiff(when(r)); return d >= 0 && d < 7; });
+      if (k.period === 'month') rows = rows.filter(r => { const d = when(r); return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear(); });
+    }
+    if (k.sum) return money(rows.reduce((a, r) => a + (+r[k.sum] || 0), 0)) || '₪0';
+    return rows.length;
+  }
+
+  views.list = t => {
+    const all = DB.rows[t.id] || [];
+    const sf = statusField(t);
+    const q = (ui.search[t.id] || '').trim();
+    const fv = ui.filter[t.id] || '';
+    const mode = ui.mode[t.id] || (t.board && document.documentElement.dataset.theme === 'bold-dark' ? 'board' : 'list');
+    let rows = all;
+    if (q) rows = rows.filter(r => t.fields.some(f => String(display(t, f, r[f.id]) || '').includes(q)));
+    const counts = sf ? Object.fromEntries(optList(sf).map(o => [o.v, rows.filter(r => r[sf.id] === o.v).length])) : {};
+    const listRows = fv ? rows.filter(r => r[sf.id] === fv) : rows;
+    const sorted = sortRows(t, listRows);
+    const body = mode === 'board' && sf
+      ? `<div class="board">${optList(sf).map(o => { const col = sortRows(t, rows.filter(r => r[sf.id] === o.v)); return `<div class="col"><div class="col__head"><span class="dot" style="--c:var(--c-${o.color || 'gray'})"></span>${esc(o.v)}<em>${col.length}</em></div>${col.length ? col.map(r => itemHtml(t, r, true)).join('') : '<div class="empty">ריק</div>'}</div>`; }).join('')}</div>`
+      : `<div class="list">${sorted.length ? sorted.map(r => itemHtml(t, r)).join('') : emptyHtml(t, all.length > 0)}</div>`;
+    return `${topHtml(t.label, `${all.length} ${all.length === 1 ? t.item : t.label}`)}
+      <div class="search">${icon('search')}<input type="search" data-search="${t.id}" value="${esc(q)}" placeholder="חיפוש ב${esc(t.label)}" aria-label="חיפוש"></div>
+      ${sf && mode !== 'board' ? `<div class="chips"><button class="chip-btn ${fv ? '' : 'on'}" data-filter="${t.id}" data-v="">הכל <em>${rows.length}</em></button>${optList(sf).map(o => `<button class="chip-btn ${fv === o.v ? 'on' : ''}" data-filter="${t.id}" data-v="${esc(o.v)}"><span class="dot" style="--c:var(--c-${o.color || 'gray'})"></span>${esc(o.v)} <em>${counts[o.v]}</em></button>`).join('')}</div>` : ''}
+      ${t.board && sf ? `<div class="toolbar"><small>${listRows.length} מוצגים</small><div class="seg-view"><button class="${mode === 'list' ? 'on' : ''}" data-mode="${t.id}" data-v="list">${icon('rows')}רשימה</button><button class="${mode === 'board' ? 'on' : ''}" data-mode="${t.id}" data-v="board">${icon('board')}לוח</button></div></div>` : ''}
+      ${body}
+      ${fabHtml(t)}`;
+  };
+  // סדר: קודם מה שפתוח ומתוכנן (הקרוב ביותר ראשון), אחר כך פתוח בלי תאריך, ובסוף מה שסגור או עבר (האחרון ראשון)
+  function sortRows(t, rows) {
+    const sf = statusField(t);
+    const created = r => new Date(r.created_at).getTime();
+    if (!t.date) return [...rows].sort((a, b) => created(b) - created(a));
+    const rank = r => {
+      const d = r[t.date] ? new Date(r[t.date]) : null;
+      if (sf && isDone(sf, r[sf.id])) return 3;
+      if (d && dayDiff(d) < 0 && !t.noLate) return 0;
+      if (d) return 1;
+      return 2;
+    };
+    return [...rows].sort((a, b) => {
+      const ra = rank(a), rb = rank(b);
+      if (ra !== rb) return ra - rb;
+      const da = a[t.date] ? new Date(a[t.date]).getTime() : 0, db = b[t.date] ? new Date(b[t.date]).getTime() : 0;
+      if (ra === 3) return (db || created(b)) - (da || created(a));
+      if (ra === 2) return created(b) - created(a);
+      return da - db;
+    });
+  }
+  const emptyHtml = (t, filtered) => filtered
+    ? `<div class="empty"><b>לא נמצא</b>נסו מילה אחרת או סינון אחר.</div>`
+    : `<div class="empty"><b>עוד אין ${esc(t.label)}</b>כאן יופיעו כל ה${esc(t.label)}.<div class="btn-row"><a class="btn btn--primary" href="#/t/${t.id}/new">${icon('plus')}הוספת ${esc(t.item)}</a></div></div>`;
+
+  views.detail = (t, id) => {
+    const r = (DB.rows[t.id] || []).find(x => x.id === id);
+    if (!r) return `${topHtml('לא נמצא', '', `#/t/${t.id}`)}<div class="empty"><b>הרשומה לא קיימת</b>אולי היא נמחקה.</div>`;
+    const sf = statusField(t);
+    const phones = t.fields.filter(f => f.type === 'phone' && r[f.id]);
+    const relPhones = t.fields.filter(f => f.type === 'relation' && r[f.id]).flatMap(f => { const rt = T(f.table); const rr = (DB.rows[f.table] || []).find(x => x.id === r[f.id]); return rr ? rt.fields.filter(x => x.type === 'phone' && rr[x.id]).map(x => rr[x.id]) : []; });
+    const phone = phones[0] ? r[phones[0].id] : relPhones[0];
+    const email = t.fields.find(f => f.type === 'email' && r[f.id]);
+    const actions = [];
+    if (phone) { actions.push(`<a class="action" href="tel:+${intl(phone)}">${icon('phone')}חיוג</a>`); }
+    if (email) actions.push(`<a class="action" href="mailto:${esc(r[email.id])}">${icon('mail')}מייל</a>`);
+    actions.push(`<a class="action" href="#/t/${t.id}/${esc(r.id)}/edit">${icon('edit')}עריכה</a>`);
+    const shown = t.fields.filter(f => f.id !== t.title && f.id !== (sf && sf.id) && r[f.id] !== '' && r[f.id] != null);
+    const related = BP.tables.filter(ot => !ot.inlineOnly).flatMap(ot => ot.fields.filter(f => f.type === 'relation' && f.table === t.id).map(f => ({ ot, f })));
+    return `${topHtml(t.item, '', `#/t/${t.id}`)}
+      <section class="card detail-hero">
+        <h2>${esc(titleOf(t, r))}</h2>
+        ${t.subtitle && r[t.subtitle] ? `<p>${esc(display(t, F(t, t.subtitle), r[t.subtitle]))}</p>` : ''}
+        ${sf ? `<div class="statuses">${optList(sf).map(o => `<button style="--c:var(--c-${o.color || 'gray'})" class="${r[sf.id] === o.v ? 'on' : ''}" data-set-status="${esc(o.v)}" data-t="${t.id}" data-id="${esc(r.id)}">${esc(o.v)}</button>`).join('')}</div>` : ''}
+      </section>
+      <div class="actions">${actions.join('')}</div>
+      ${shown.length ? `<dl class="card fields">${shown.map(f => `<div><dt>${esc(f.label)}</dt><dd class="${f.type === 'longtext' ? 'long' : ''}">${f.type === 'photo' ? `<img src="${esc(r[f.id])}" alt="">` : f.type === 'file' ? fileLink(r[f.id]) : f.type === 'phone' || f.type === 'email' || f.type === 'money' ? `<span class="ltr">${esc(display(t, f, r[f.id]))}</span>` : esc(display(t, f, r[f.id]))}</dd></div>`).join('')}</dl>` : ''}
+      ${related.map(({ ot, f }) => { const rows = sortRows(ot, (DB.rows[ot.id] || []).filter(x => x[f.id] === r.id)); return `<section class="section"><div class="section__head"><h2>${esc(ot.label)} (${rows.length})</h2><a href="#/t/${ot.id}/new?${f.id}=${encodeURIComponent(r.id)}">+ ${esc(ot.item)}</a></div><div class="list">${rows.length ? rows.map(x => itemHtml(ot, x)).join('') : `<div class="empty">עוד אין ${esc(ot.label)} ל${esc(t.item)} ${g(t, 'הזה', 'הזאת')}</div>`}</div></section>`; }).join('')}
+      ${detailHooks.map(fn => { try { return fn(t, r, helpers) || ''; } catch (e) { console.error(e); return ''; } }).join('')}
+      <div class="btn-row"><button class="btn btn--danger" data-delete="${t.id}" data-id="${esc(r.id)}">${icon('trash')}מחיקה</button></div>`;
+  };
+
+  views.form = (t, id, params) => {
+    const r = id ? (DB.rows[t.id] || []).find(x => x.id === id) : null;
+    if (id && !r) return views.detail(t, id);
+    const values = r ? { ...r } : {};
+    if (!r) {
+      params.forEach((v, k) => { values[k] = v; });
+      const sf = statusField(t);
+      if (sf && !values[sf.id]) values[sf.id] = (t.id === 'payments_in' ? 'אושר' : optList(sf)[0]?.v);
+    }
+    return `${topHtml(r ? `עריכת ${t.item}` : `${t.item} ${/ה$/.test(t.item) ? 'חדשה' : 'חדש'}`, '', r ? `#/t/${t.id}/${esc(r.id)}` : `#/t/${t.id}`)}
+      <form class="form" data-form="${t.id}" data-id="${r ? esc(r.id) : ''}" novalidate>
+        ${t.fields.map(f => fieldHtml(f, values[f.id])).join('')}
+        <div style="height:70px"></div>
+        <div class="savebar"><a class="btn btn--ghost" href="${r ? `#/t/${t.id}/${esc(r.id)}` : `#/t/${t.id}`}">ביטול</a><button class="btn btn--primary" type="submit">${icon('check')}שמירה</button></div>
+      </form>`;
+  };
+
+  function fieldHtml(f, v) {
+    const req = f.required ? ' <i>*</i>' : '';
+    const id = `f-${f.id}`;
+    const val = v ?? '';
+    const wrap = (inner, labelFor = true) => `<div class="f" data-f="${f.id}">${labelFor ? `<label for="${id}">${esc(f.label)}${req}</label>` : `<span>${esc(f.label)}${req}</span>`}${inner}<span class="err" hidden></span></div>`;
+    switch (f.type) {
+      case 'longtext': return wrap(`<textarea id="${id}" name="${f.id}" rows="3">${esc(val)}</textarea>`);
+      case 'phone': return wrap(`<input id="${id}" name="${f.id}" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" value="${esc(val)}" placeholder="050-0000000">`);
+      case 'email': return wrap(`<input id="${id}" name="${f.id}" type="email" inputmode="email" dir="ltr" value="${esc(val)}">`);
+      case 'idnum': return wrap(`<input id="${id}" name="${f.id}" type="text" inputmode="numeric" dir="ltr" maxlength="9" value="${esc(val)}" placeholder="9 ספרות">`);
+      case 'number': return wrap(`<input id="${id}" name="${f.id}" type="text" inputmode="decimal" dir="ltr" value="${esc(val)}">`);
+      case 'money': return wrap(`<div class="money-in"><input id="${id}" name="${f.id}" type="text" inputmode="decimal" dir="ltr" value="${esc(val)}"><b>₪</b></div>`);
+      case 'date': return wrap(`<input id="${id}" name="${f.id}" type="date" value="${esc(val ? String(val).slice(0, 10) : '')}">`);
+      case 'datetime': return wrap(`<input id="${id}" name="${f.id}" type="datetime-local" value="${esc(val ? toLocalInput(val) : '')}">`);
+      case 'checkbox': return `<div class="f" data-f="${f.id}"><label class="switch">${esc(f.label)}<input type="checkbox" name="${f.id}" ${val ? 'checked' : ''}></label></div>`;
+      case 'status':
+      case 'select': return wrap(`<div class="pills" role="radiogroup">${optList(f).map(o => `<label class="${f.type === 'status' ? 'st' : ''}" style="--c:var(--c-${o.color || 'gray'})"><input type="radio" name="${f.id}" value="${esc(o.v)}" ${val === o.v ? 'checked' : ''}>${esc(o.v)}</label>`).join('')}</div>`, false);
+      case 'relation': {
+        const rt = T(f.table);
+        const rows = [...(DB.rows[f.table] || [])].sort((a, b) => titleOf(rt, a).localeCompare(titleOf(rt, b), 'he'));
+        return wrap(`<select id="${id}" name="${f.id}"><option value="">בחירת ${esc(rt.item)}</option>${rows.map(x => `<option value="${esc(x.id)}" ${val === x.id ? 'selected' : ''}>${esc(titleOf(rt, x))}</option>`).join('')}</select>`);
+      }
+      case 'photo': return wrap(`<div class="photo-in">${val ? `<img src="${esc(val)}" alt="">` : ''}<label class="btn btn--ghost btn--sm">${icon('camera')}${val ? 'החלפה' : 'צילום או העלאה'}<input type="file" accept="image/*" capture="environment" data-photo="${f.id}" hidden></label><input type="hidden" name="${f.id}" value="${esc(val)}"></div>`, false);
+      case 'file': return wrap(`<div class="photo-in" data-file-box>${val ? fileLink(val) : ''}<label class="btn btn--ghost btn--sm">${icon('file')}${val ? 'החלפת הקובץ' : 'העלאת PDF או צילום'}<input type="file" accept="application/pdf,image/*" data-file="${f.id}" hidden></label><input type="hidden" name="${f.id}" value="${esc(val)}"></div>`, false);
+      default: return wrap(`<input id="${id}" name="${f.id}" type="text" value="${esc(val)}">`);
+    }
+  }
+  function fileLink(v) {
+    if (!v) return '';
+    const isImg = /^data:image\//.test(v) || /\.(png|jpe?g|webp|gif)(\?|$)/i.test(v);
+    return isImg ? `<a href="${esc(v)}" target="_blank" rel="noopener"><img src="${esc(v)}" alt=""></a>` : `<a class="btn btn--ghost btn--sm" href="${esc(v)}" target="_blank" rel="noopener" download="מסמך.pdf">${icon('file')}פתיחת הקובץ</a>`;
+  }
+
+  views.settings = () => {
+    const theme = document.documentElement.dataset.theme;
+    const accent = DB.settings.accent || BP.brand?.accent || getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+    const exportTables = BP.tables.filter(t => t.id !== 'withdrawals' || dividendUnlocked);
+    return `${topHtml('הגדרות')}
+      <section class="card set"><h3>העסק</h3>
+        <div class="f"><label for="s-name">שם המערכת</label><input id="s-name" data-setting="name" value="${esc(DB.settings.name || BP.name)}"></div>
+        <div class="f"><label for="s-owner">השם שלך</label><input id="s-owner" data-setting="owner" value="${esc(DB.settings.owner || BP.owner || '')}"></div>
+      </section>
+      <section class="card set"><h3>סגנון</h3>
+        <div class="themes">${Object.entries(THEMES).map(([k, v]) => `<button class="theme-card ${k === theme ? 'on' : ''}" data-theme-pick="${k}"><span class="swatches">${v.sw.map(c => `<i style="background:${c}"></i>`).join('')}</span><b>${v.label}</b></button>`).join('')}</div>
+        <div class="f"><label for="s-accent">צבע הדגשה</label><div style="display:flex;gap:10px;align-items:center"><input id="s-accent" type="color" data-accent value="${esc(accent.startsWith('#') ? accent : '#2563EB')}" style="width:64px;padding:4px"><button class="btn btn--ghost btn--sm" data-accent-reset>חזרה לברירת המחדל</button></div></div>
+      </section>
+      <section class="card set"><h3>גיבוי והעברה בין מכשירים</h3>
+        <p class="muted">הנתונים נמצאים רק על המכשיר הזה. כדי לעבור לטלפון או למחשב אחר: מורידים כאן קובץ גיבוי, מעבירים אותו למכשיר השני, ושם לוחצים "שחזור מגיבוי".</p>
+        <button class="btn btn--primary" data-backup>${icon('download')}גיבוי לקובץ</button>
+        <label class="btn btn--ghost">${icon('file')}שחזור מגיבוי<input type="file" accept="application/json,.json" data-restore-file hidden></label>
+        <p class="muted">שחזור דורס את כל מה שיש במכשיר הזה. הקודים לא נמצאים בקובץ הגיבוי, הם נשארים בכל מכשיר בנפרד.</p>
+      </section>
+      <section class="card set"><h3>קודים</h3>
+        <form data-change-entry novalidate>
+          <div class="f"><label for="c-cur">קוד הכניסה הנוכחי</label><input id="c-cur" name="current" type="password" inputmode="numeric" autocomplete="current-password"></div>
+          <div class="f"><label for="c-new">קוד כניסה חדש (לפחות 4 תווים)</label><input id="c-new" name="next" type="password" inputmode="numeric" autocomplete="new-password"></div>
+          <button class="btn btn--ghost" type="submit">שינוי קוד הכניסה</button>
+          <p class="muted" data-change-entry-note aria-live="polite"></p>
+        </form>
+        ${dividendUnlocked ? `<form data-change-dividend novalidate>
+          <div class="f"><label for="d-new">קוד דיבידנד חדש (לפחות 4 תווים)</label><input id="d-new" name="next" type="password" inputmode="numeric" autocomplete="new-password"></div>
+          <button class="btn btn--ghost" type="submit">שינוי קוד הדיבידנד</button>
+          <p class="muted" data-change-dividend-note aria-live="polite"></p>
+        </form>` : '<p class="muted">קוד הדיבידנד נקבע ומשתנה מתוך מסך הדיבידנד, אחרי פתיחה עם הקוד.</p>'}
+        <button class="btn btn--danger" data-lock>נעילה עכשיו</button>
+      </section>
+      <section class="card set"><h3>ייצוא לאקסל</h3>
+        <div class="btn-row" style="margin:0;flex-wrap:wrap">${exportTables.map(t => `<button class="btn btn--ghost btn--sm" data-export="${t.id}">${icon('download')}${esc(t.label)}</button>`).join('')}</div>
+        ${dividendUnlocked ? '' : '<p class="muted">ייצוא משיכות השותפים מופיע רק אחרי פתיחת מסך הדיבידנד עם הקוד.</p>'}
+      </section>
+      <section class="card set"><h3>המערכת הזו</h3>
+        <p class="demo-note"><b>אופליין לגמרי.</b> הנתונים נשמרים רק על המכשיר הזה, בלי ענן ובלי אינטרנט. אם המכשיר מתקלקל או נמחק, בלי קובץ גיבוי אין דרך להחזיר את הנתונים.</p>
+      </section>
+      <section class="card set"><h3>להוספה למסך הבית</h3>
+        <p class="muted">באייפון: כפתור השיתוף ואז "הוספה למסך הבית". באנדרואיד: התפריט של Chrome ואז "התקנת אפליקציה".</p>
+      </section>
+      <p class="muted" style="text-align:center;margin:18px 0 8px">גרסת אופליין ${esc(APP_VER)}</p>`;
+  };
+
+  views.more = () => `${topHtml('עוד')}<div class="list">${BP.tables.slice(navTables().length).filter(t => !t.inlineOnly).map(t => `<a class="item" href="#/t/${t.id}"><span class="item__av">${icon(t.icon || 'list')}</span><span class="item__main"><b>${esc(t.label)}</b><small>${(DB.rows[t.id] || []).length} ${esc(t.label)}</small></span></a>`).join('')}</div>`;
+
+  // ---------- הרחבות (custom.js) ----------
+  // מסך מיוחד: LazyApp.view('report', (params, h) => h.top('דוח') + '<div class="card set">...</div>')
+  // ובקובץ המבנה: extraNav: [{ view: 'report', label: 'דוח', icon: 'chart' }]
+  const customViews = {};
+  const detailHooks = [];
+  const saveHooks = [];
+  const helpers = {
+    get rows() { return DB.rows; },
+    get settings() { return DB.settings; },
+    get role() { return ROLE; },
+    dividendUnlocked: () => dividendUnlocked,
+    dividendGate: () => dividendGateHtml(),
+    table: T, field: F, display, money, validTz, digits, relDay, esc, icon, itemHtml,
+    top: (title, sub, back) => topHtml(title, sub, back),
+    save: (tableId, row) => api.save(tableId, row),
+    remove: (tableId, id) => api.remove(tableId, id),
+    toast: (text, undo) => toast(text, undo),
+    render: () => render()
+  };
+  window.LazyApp = {
+    detail(fn) { detailHooks.push(fn); },
+    afterSave(fn) { saveHooks.push(fn); },
+    view(name, fn) { customViews[name] = fn; if (location.hash.startsWith('#/x/' + name) && DB.rows && Object.keys(DB.rows).length) render(); },
+    helpers
+  };
+
+  // ---------- ציור ----------
+  function render() {
+    if (!READY) return;
+    if (!entryUnlocked) { renderEntryGate(); return; }
+    const { parts, params } = parseRoute();
+    let html = '';
+    let active = 'home';
+    if (parts[0] === 't' && parts[1] === 'withdrawals' && !dividendUnlocked) { active = 'x-dividend'; html = dividendGateHtml(); }
+    else if (parts[0] === 't' && T(parts[1])) {
+      const t = T(parts[1]);
+      active = BP.nav || navTables().includes(t) ? t.id : 'more';
+      if (parts[2] === 'new') html = views.form(t, null, params);
+      else if (parts[2] && parts[3] === 'edit') html = views.form(t, parts[2], params);
+      else if (parts[2]) html = views.detail(t, parts[2]);
+      else html = views.list(t);
+    } else if (parts[0] === 'x' && customViews[parts[1]]) {
+      active = 'x-' + parts[1];
+      html = customViews[parts[1]](params, helpers);
+    } else if (parts[0] === 'settings') { active = 'settings'; html = views.settings(); }
+    else if (parts[0] === 'more') { active = 'more'; html = views.more(); }
+    else html = views.home();
+    const isForm = parts[2] === 'new' || parts[3] === 'edit';
+    root.innerHTML = `<div class="app">${html}</div>${isForm && !BP.navAlways ? '' : navHtml(active)}<div class="toast" role="status" aria-live="polite"><span></span><button hidden>ביטול</button></div>`;
+    window.scrollTo(0, 0);
+  }
+
+  let toastTimer;
+  function toast(text, undo) {
+    const el = root.querySelector('.toast');
+    if (!el) return;
+    el.querySelector('span').textContent = text;
+    const b = el.querySelector('button');
+    b.hidden = !undo;
+    b.onclick = undo ? async () => { el.classList.remove('on'); await undo(); } : null;
+    el.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('on'), undo ? 5000 : 2400);
+  }
+
+  // ---------- אירועים ----------
+  root.addEventListener('input', e => {
+    const s = e.target.closest('[data-search]');
+    if (s) {
+      ui.search[s.dataset.search] = s.value;
+      const pos = s.selectionStart;
+      render();
+      const n = root.querySelector('[data-search]');
+      if (n) { n.focus(); n.setSelectionRange(pos, pos); }
+    }
+  });
+
+  root.addEventListener('click', async e => {
+    const el = e.target.closest('button, a');
+    if (!el) return;
+    const d = el.dataset;
+    if (d.filter !== undefined) { ui.filter[d.filter] = d.v; render(); return; }
+    if (d.mode) { ui.mode[d.mode] = d.v; render(); return; }
+    if (d.setStatus) {
+      const t = T(d.t); const r = DB.rows[t.id].find(x => x.id === d.id); const sf = statusField(t);
+      try { await api.save(t.id, { ...r, [sf.id]: d.setStatus }); render(); toast(`עודכן: ${d.setStatus}`); } catch (err) { toast(err.message || 'העדכון נכשל'); }
+      return;
+    }
+    if (d.delete) {
+      const t = T(d.delete); const r = DB.rows[t.id].find(x => x.id === d.id);
+      try {
+        await api.remove(t.id, r.id);
+        location.hash = `#/t/${t.id}`;
+        setTimeout(() => toast(`${t.item} ${g(t, 'נמחק', 'נמחקה')}`, async () => { await api.save(t.id, r); render(); }), 30);
+      } catch (err) { toast(err.message || 'המחיקה נכשלה'); }
+      return;
+    }
+    if (d.themePick) { await api.saveSettings({ theme: d.themePick }); applyTheme(); render(); return; }
+    if (el.hasAttribute('data-accent-reset')) { await api.saveSettings({ accent: '' }); applyTheme(); render(); return; }
+    if (d.export) { if (d.export === 'withdrawals' && !dividendUnlocked) { toast('קודם פותחים את מסך הדיבידנד עם הקוד'); return; } exportCsv(T(d.export)); return; }
+    if (el.hasAttribute('data-backup')) { downloadBackup(); return; }
+    if (el.hasAttribute('data-lock')) { entryUnlocked = false; dividendUnlocked = false; render(); return; }
+  });
+
+  root.addEventListener('change', async e => {
+    const s = e.target.closest('[data-setting]');
+    if (s) { await api.saveSettings({ [s.dataset.setting]: s.value.trim() }); toast('נשמר'); return; }
+    const a = e.target.closest('[data-accent]');
+    if (a) { await api.saveSettings({ accent: a.value }); applyTheme(); return; }
+    const rf = e.target.closest('[data-restore-file]');
+    if (rf && rf.files[0]) { await restoreBackup(rf.files[0]); rf.value = ''; return; }
+    const fl = e.target.closest('[data-file]');
+    if (fl && fl.files[0]) {
+      try {
+        toast('מעלה...');
+        const url = await api.uploadFile(fl.files[0]);
+        const box = fl.closest('[data-file-box]');
+        box.querySelector('input[type=hidden]').value = url;
+        box.querySelectorAll(':scope > a').forEach(a => a.remove());
+        box.insertAdjacentHTML('afterbegin', fileLink(url));
+        toast('הקובץ נוסף');
+      } catch (err) { toast(err.message || 'ההעלאה נכשלה'); }
+      return;
+    }
+    const p = e.target.closest('[data-photo]');
+    if (p && p.files[0]) {
+      try {
+        toast('מעלה...');
+        const url = await api.uploadPhoto(p.files[0]);
+        const box = p.closest('.photo-in');
+        box.querySelector('input[type=hidden]').value = url;
+        let img = box.querySelector('img');
+        if (!img) { img = document.createElement('img'); box.prepend(img); }
+        img.src = url;
+        toast('התמונה נוספה');
+      } catch (err) { toast(err.message || 'ההעלאה נכשלה'); }
+    }
+  });
+
+  root.addEventListener('submit', async e => {
+    const gateForm = e.target.closest('[data-entry-gate],[data-dividend-gate],[data-change-entry],[data-change-dividend]');
+    if (gateForm) { e.preventDefault(); handleGateSubmit(gateForm); return; }
+    const form = e.target.closest('[data-form]');
+    if (!form) return;
+    e.preventDefault();
+    const t = T(form.dataset.form);
+    const old = form.dataset.id ? DB.rows[t.id].find(x => x.id === form.dataset.id) : null;
+    const row = old ? { ...old } : {};
+    let firstBad = null;
+    for (const f of t.fields) {
+      const box = form.querySelector(`[data-f="${f.id}"]`);
+      const err = box?.querySelector('.err');
+      let v;
+      if (f.type === 'checkbox') v = form.querySelector(`[name="${f.id}"]`).checked;
+      else if (f.type === 'status' || f.type === 'select') v = form.querySelector(`[name="${f.id}"]:checked`)?.value || '';
+      else v = (form.querySelector(`[name="${f.id}"]`)?.value || '').trim();
+      if (f.type === 'money' || f.type === 'number') v = v === '' ? '' : Number(String(v).replace(/[^\d.-]/g, ''));
+      if (f.type === 'datetime' && v) v = new Date(v).toISOString();
+      let bad = '';
+      if (f.required && (v === '' || v == null)) bad = 'שדה חובה';
+      else if (f.type === 'phone' && v && digits(v).length < 9) bad = 'מספר טלפון לא תקין';
+      else if (f.type === 'email' && v && !/^\S+@\S+\.\S+$/.test(v)) bad = 'כתובת מייל לא תקינה';
+      else if (f.type === 'idnum' && v && !/^\d{5,9}$/.test(digits(v))) bad = 'תעודת זהות צריכה להיות עד 9 ספרות';
+      else if (f.type === 'idnum' && v && !validTz(v)) bad = 'מספר תעודת הזהות לא תקין. בדקו את הספרות';
+      if (box) { box.classList.toggle('bad', Boolean(bad)); if (err) { err.hidden = !bad; err.textContent = bad; } }
+      if (bad && !firstBad) firstBad = box;
+      row[f.id] = v;
+    }
+    if (firstBad) { firstBad.scrollIntoView({ block: 'center' }); return; }
+    delete row._sample;
+    try {
+      const saved = await api.save(t.id, row);
+      const back = new URLSearchParams(location.hash.split('?')[1] || '').get('back');
+      location.hash = !old && back && back.startsWith('#/') ? back : `#/t/${t.id}/${saved.id}`;
+      setTimeout(() => toast(old ? 'השינויים נשמרו' : `${t.item} ${g(t, 'נוסף', 'נוספה')}`), 30);
+    } catch (err) { toast(err.message || 'השמירה נכשלה'); }
+  });
+
+  function exportCsv(t) {
+    const cols = t.fields;
+    const cell = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const rows = (DB.rows[t.id] || []).map(r => cols.map(f => cell(f.type === 'file' ? (r[f.id] ? 'יש קובץ' : '') : f.type === 'relation' ? display(t, f, r[f.id]) : f.type === 'datetime' && r[f.id] ? new Date(r[f.id]).toLocaleString('he-IL') : r[f.id])).join(','));
+    const csv = '﻿' + [cols.map(f => cell(f.label)).join(','), ...rows].join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    a.download = `${t.label}-${new Date().toLocaleDateString('sv-SE')}.csv`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+    toast('הקובץ ירד');
+  }
+
+  // ---------- שערי קוד מקומיים ----------
+  // הקוד הוא שער כניסה על המכשיר, לא הצפנה של הנתונים. נשמר רק גיבוב SHA-256.
+  function gateCard(title, sub, formAttr, first, btn) {
+    return `<div class="login"><form class="card" ${formAttr} novalidate>
+      <img src="logo.png" alt="" style="width:120px;margin:0 auto 8px;display:block">
+      <h1>${esc(title)}</h1><p class="muted gate-note">${esc(sub)}</p>
+      <div class="f"><label for="g-code">${first ? 'בוחרים קוד (לפחות 4 תווים)' : 'הקוד'}</label>
+      <input id="g-code" name="code" type="password" inputmode="numeric" autocomplete="${first ? 'new-password' : 'current-password'}" required></div>
+      ${first ? `<div class="f"><label for="g-code2">שוב, לאישור</label>
+      <input id="g-code2" name="code2" type="password" inputmode="numeric" autocomplete="new-password" required></div>` : ''}
+      <button class="btn btn--primary" type="submit">${esc(btn)}</button>
+      <p class="muted" data-gate-note aria-live="polite"></p></form></div>`;
+  }
+  function renderEntryGate() {
+    const first = !storedHash(ENTRY_KEY);
+    root.innerHTML = gateCard(BP.name,
+      first ? 'פעם ראשונה במכשיר הזה: בוחרים קוד כניסה. בכל פתיחה אחר כך המערכת תבקש אותו. חשוב לזכור אותו, אין דרך לשחזר קוד שנשכח.'
+            : 'המערכת עובדת בלי אינטרנט, והנתונים על המכשיר הזה בלבד.',
+      'data-entry-gate', first, first ? 'קביעת הקוד וכניסה' : 'כניסה');
+    const input = root.querySelector('#g-code');
+    if (input) input.focus();
+  }
+  function dividendGateHtml() {
+    const first = !storedHash(DIV_KEY);
+    return `${topHtml('דיבידנד', 'המשיכות של בני וחיים')}
+      <form class="card set" data-dividend-gate novalidate style="margin-top:16px">
+        <h3>${first ? 'קביעת קוד דיבידנד' : 'קוד דיבידנד'}</h3>
+        <p class="muted">${first ? 'פעם ראשונה: בוחרים קוד נפרד למסך הדיבידנד. רק מי שיודע אותו יראה את המשיכות של בני וחיים.' : 'המשיכות של בני וחיים מוצגות רק אחרי הקוד.'}</p>
+        <div class="f"><label for="g-code">${first ? 'בוחרים קוד (לפחות 4 תווים)' : 'הקוד'}</label>
+        <input id="g-code" name="code" type="password" inputmode="numeric" autocomplete="${first ? 'new-password' : 'current-password'}" required></div>
+        ${first ? `<div class="f"><label for="g-code2">שוב, לאישור</label>
+        <input id="g-code2" name="code2" type="password" inputmode="numeric" autocomplete="new-password" required></div>` : ''}
+        <button class="btn btn--primary" type="submit">${first ? 'קביעת הקוד ופתיחה' : 'פתיחה'}</button>
+        <p class="muted" data-gate-note aria-live="polite"></p>
+      </form>`;
+  }
+  function handleGateSubmit(form) {
+    const note = form.querySelector('[data-gate-note],[data-change-entry-note],[data-change-dividend-note]');
+    const say = t => { if (note) note.textContent = t; };
+    if (form.hasAttribute('data-change-entry')) {
+      const cur = form.current.value, next = form.next.value;
+      if (hashCode(cur) !== storedHash(ENTRY_KEY)) { say('קוד הכניסה הנוכחי לא נכון.'); return; }
+      if (next.length < 4) { say('הקוד החדש צריך להיות לפחות 4 תווים.'); return; }
+      if (!saveHash(ENTRY_KEY, next)) { say('לא הצלחנו לשמור על המכשיר.'); return; }
+      form.reset(); say('קוד הכניסה שונה.'); return;
+    }
+    if (form.hasAttribute('data-change-dividend')) {
+      const next = form.next.value;
+      if (!dividendUnlocked) { say('קודם פותחים את מסך הדיבידנד עם הקוד.'); return; }
+      if (next.length < 4) { say('הקוד החדש צריך להיות לפחות 4 תווים.'); return; }
+      if (!saveHash(DIV_KEY, next)) { say('לא הצלחנו לשמור על המכשיר.'); return; }
+      form.reset(); say('קוד הדיבידנד שונה.'); return;
+    }
+    const isEntry = form.hasAttribute('data-entry-gate');
+    const key = isEntry ? ENTRY_KEY : DIV_KEY;
+    const first = !storedHash(key);
+    const code = form.code.value;
+    if (first) {
+      if (code.length < 4) { say('הקוד צריך להיות לפחות 4 תווים.'); return; }
+      if (code !== form.code2.value) { say('הקודים לא זהים. נסו שוב.'); return; }
+      if (!saveHash(key, code)) { say('לא הצלחנו לשמור על המכשיר.'); return; }
+    } else if (hashCode(code) !== storedHash(key)) {
+      say('הקוד לא נכון.'); form.code.value = ''; form.code.focus(); return;
+    }
+    if (isEntry) entryUnlocked = true; else dividendUnlocked = true;
+    render();
+  }
+
+  // ---------- גיבוי ושחזור בקובץ אחד ----------
+  function downloadBackup() {
+    const data = { app: 'yesh-al-mi-livnot-offline', version: 1, exported_at: new Date().toISOString(), rows: DB.rows, settings: DB.settings };
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' }));
+    a.download = `גיבוי-יש-על-מי-לבנות-${new Date().toLocaleDateString('sv-SE')}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    toast('קובץ הגיבוי ירד. שמרו אותו במקום בטוח.');
+  }
+  async function restoreBackup(file) {
+    let data;
+    try { data = JSON.parse(await file.text()); } catch { toast('זה לא קובץ גיבוי תקין'); return; }
+    if (!data || data.app !== 'yesh-al-mi-livnot-offline' || !data.rows || typeof data.rows !== 'object') { toast('זה לא קובץ גיבוי של המערכת הזו'); return; }
+    const count = BP.tables.reduce((a, t) => a + (Array.isArray(data.rows[t.id]) ? data.rows[t.id].length : 0), 0);
+    if (!confirm(`לשחזר את הגיבוי (${count} רשומות)?\nזה דורס את כל מה שיש עכשיו במכשיר הזה, ואי אפשר לבטל.`)) return;
+    const rows = emptyRows();
+    for (const t of BP.tables) if (Array.isArray(data.rows[t.id])) rows[t.id] = data.rows[t.id];
+    const before = DB;
+    DB = { rows, settings: data.settings && typeof data.settings === 'object' ? data.settings : {} };
+    if (!Local.persist()) { DB = before; toast('אין מקום על המכשיר לשחזור הזה. לא שינינו כלום.'); return; }
+    dividendUnlocked = false;
+    applyTheme();
+    location.hash = '#/';
+    render();
+    toast('הגיבוי שוחזר');
+  }
+
+  // ---------- הפעלה ----------
+  function start() {
+    DB = Local.load();
+    READY = true;
+    applyTheme();
+    window.addEventListener('hashchange', render);
+    render();
+  }
+  // התקנה למסך הבית ועבודה בלי קליטה (רק כשהדף נטען משרת, לא מקובץ)
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+  start();
+})();
+</script>
+<script>// תוספות למערכת של "יש על מי לבנות":
+// 1. מסך יתרות: כמה נשאר לגבות מכל פרויקט, וכמה נשאר לשלם לכל קבלן
+// 2. מצב כספי בתוך כרטיס הלקוח, הפרויקט והקבלן (כולל תוספות וזיכויים)
+(function () {
+  const L = window.LazyApp;
+  if (!L) return;
+  const h = L.helpers;
+  const BP = window.BLUEPRINT;
+  const num = v => +v || 0;
+  const rows = id => h.rows[id] || [];
+  const sum = (list, f) => list.reduce((a, r) => a + num(r[f]), 0);
+  const M = n => h.money(n) || '₪0';
+  const pct = (a, b) => b ? Math.round(num(a) / num(b) * 1000) / 10 : 0;
+  const pctTxt = (a, b) => b ? pct(a, b).toLocaleString('he-IL') + '%' : '';
+  const agreed = a => a.status === 'מאושר' || a.status === 'מוסכם'; // 'מוסכם' = השם הישן של 'מאושר'
+  const fullAddr = c => [c.address, c.apt ? (/^\d+$/.test(String(c.apt).trim()) ? 'דירה ' + c.apt : c.apt) : '', c.city].filter(Boolean).join(', ');
+
+  // ---------- חישובים ----------
+  function projectFin(p) {
+    const adj = rows('adjustments').filter(a => a.project === p.id && a.side !== 'מול קבלן או ספק' && agreed(a));
+    const add = sum(adj.filter(a => a.kind !== 'זיכוי'), 'amount');
+    const cred = sum(adj.filter(a => a.kind === 'זיכוי'), 'amount');
+    const pays = rows('payments_in').filter(x => x.project === p.id);
+    const received = sum(pays.filter(x => x.approval === 'אושר'), 'amount');
+    const pending = sum(pays.filter(x => x.approval === 'ממתין לאישור'), 'amount');
+    const total = num(p.contract) + add - cred;
+    return { contract: num(p.contract), add, cred, total, received, pending, left: total - received };
+  }
+  function subFin(subId, projectId) {
+    const match = r => r.sub === subId && (!projectId || r.project === projectId);
+    const deals = sum(rows('sub_deals').filter(match), 'agreed');
+    const adj = rows('adjustments').filter(a => match(a) && a.side === 'מול קבלן או ספק' && agreed(a));
+    const add = sum(adj.filter(a => a.kind !== 'זיכוי'), 'amount');
+    const cred = sum(adj.filter(a => a.kind === 'זיכוי'), 'amount');
+    const paid = sum(rows('payments_out').filter(match), 'amount');
+    const total = deals + add - cred;
+    return { deals, add, cred, total, paid, left: total - paid };
+  }
+  const subProjects = subId => [...new Set(rows('sub_deals').concat(rows('payments_out'), rows('adjustments')).filter(r => r.sub === subId && r.project).map(r => r.project))];
+  const byId = (t, id) => rows(t).find(r => r.id === id);
+  const leftChip = n => n > 0
+    ? `<span class="status" style="--c:var(--c-orange)">נשאר ${h.esc(M(n))}</span>`
+    : n < 0 ? `<span class="status" style="--c:var(--c-purple)">שולם ביתר ${h.esc(M(-n))}</span>`
+      : `<span class="status" style="--c:var(--c-green)">הכל שולם</span>`;
+
+  // שורות סיכום כספי
+  const line = (label, v, cls = '') => `<div class="fin__row ${cls}"><span>${h.esc(label)}</span><b class="ltr">${h.esc(v)}</b></div>`;
+  function projectBox(p, withTitle) {
+    const f = projectFin(p);
+    return `<div class="fin">
+      ${withTitle ? `<a class="fin__title" href="#/t/projects/${h.esc(p.id)}"><b>${h.esc(p.name)}</b>${leftChip(f.left)}</a>` : ''}
+      ${line('סכום החוזה', M(f.contract))}
+      ${f.add ? line('תוספות מוסכמות', '+' + M(f.add)) : ''}
+      ${f.cred ? line('זיכויים מוסכמים', '−' + M(f.cred)) : ''}
+      ${line('סך הכל לתשלום', M(f.total), 'fin__row--strong')}
+      ${line('התקבל ואושר', M(f.received))}
+      ${f.pending ? line('ממתין לאישור', M(f.pending), 'fin__row--wait') : ''}
+      ${line('נשאר לגבות', M(f.left), 'fin__row--big')}
+    </div>`;
+  }
+  function subBox(subId, projectId, title, href) {
+    const f = subFin(subId, projectId);
+    return `<div class="fin">
+      ${title ? `<a class="fin__title" href="${href}"><b>${h.esc(title)}</b>${leftChip(f.left)}</a>` : ''}
+      ${line('סוכם', M(f.deals))}
+      ${f.add ? line('תוספות מוסכמות', '+' + M(f.add)) : ''}
+      ${f.cred ? line('זיכויים מוסכמים', '−' + M(f.cred)) : ''}
+      ${line('שולם', M(f.paid))}
+      ${line('נשאר לשלם', M(f.left), 'fin__row--big')}
+    </div>`;
+  }
+  const adjList = list => list.length ? `<div class="list">${list.map(a => h.itemHtml(h.table('adjustments'), a)).join('')}</div>` : '';
+
+  // ---------- תוספות לכרטיסים ----------
+  L.detail((t, r) => {
+    if (t.id === 'customers') {
+      const projects = rows('projects').filter(p => p.customer === r.id);
+      if (!projects.length) return `<section class="section"><div class="card set sch-empty"><b>עוד לא הוגדר חוזה ללקוח הזה</b><p class="muted">מגדירים את סכום החוזה ואת סדר התשלומים, ואז מסמנים V ליד כל תשלום שמגיע.</p><a class="btn btn--primary" href="#/x/newclient?customer=${encodeURIComponent(r.id)}">${h.icon('plus')}הגדרת חוזה וסדר תשלומים</a></div></section>`;
+      const adj = rows('adjustments').filter(a => a.side !== 'מול קבלן או ספק' && projects.some(p => p.id === a.project));
+      return `${projects.map(p => scheduleSection(p, projects.length > 1)).join('')}
+        <div class="btn-row"><a class="btn btn--ghost" href="#/x/newclient?customer=${encodeURIComponent(r.id)}">${h.icon('plus')}עוד פרויקט ללקוח הזה</a></div>
+        <section class="section"><div class="section__head"><h2>כל התוספות והזיכויים מול הלקוח (${adj.length})</h2>${projects[0] ? `<a href="#/t/adjustments/new?project=${encodeURIComponent(projects[0].id)}&side=${encodeURIComponent('מול הלקוח')}">+ שינוי</a>` : ''}</div>
+          ${adj.length ? adjList(adj) : '<div class="empty">עוד אין תוספות או זיכויים מול הלקוח</div>'}</section>`;
+    }
+    if (t.id === 'projects') {
+      const subs = [...new Set(rows('sub_deals').concat(rows('payments_out')).filter(x => x.project === r.id).map(x => x.sub))];
+      return `${scheduleSection(r, false)}
+        ${subs.length ? `<section class="section"><div class="section__head"><h2>מול קבלנים וספקים</h2></div><div class="card set">${subs.map(s => { const sub = byId('subs', s); return sub ? subBox(s, r.id, sub.name, `#/t/subs/${h.esc(s)}`) : ''; }).join('<hr class="fin__sep">')}</div></section>` : ''}`;
+    }
+    if (t.id === 'subs') {
+      const ps = subProjects(r.id);
+      if (!ps.length) return '';
+      const tot = subFin(r.id);
+      return `<section class="section"><div class="section__head"><h2>כמה שילמנו ל${h.esc(r.name)}</h2></div>
+        <div class="card set">${subBox(r.id, null, 'סך הכל בכל הפרויקטים', '#/x/balances')}
+        ${ps.length > 1 ? ps.map(pid => { const p = byId('projects', pid); return p ? '<hr class="fin__sep">' + subBox(r.id, pid, p.name, `#/t/projects/${h.esc(pid)}`) : ''; }).join('') : ''}</div></section>`;
+    }
+    if (t.id === 'payments_in' && r.approval === 'ממתין לאישור') {
+      return `<div class="card set fin-note"><b>התשלום עוד לא אושר.</b> הוא ייכנס ליתרות רק אחרי שמסמנים אותו כ"אושר".</div>`;
+    }
+    return '';
+  });
+
+  // ---------- מסך יתרות ----------
+  L.view('balances', () => {
+    const projects = rows('projects');
+    const pf = projects.map(p => ({ p, f: projectFin(p) }));
+    const open = pf.filter(x => x.f.left !== 0).sort((a, b) => b.f.left - a.f.left);
+    const closed = pf.filter(x => x.f.left === 0);
+    const subs = rows('subs').map(s => ({ s, f: subFin(s.id) })).filter(x => x.f.total || x.f.paid).sort((a, b) => b.f.left - a.f.left);
+    const toCollect = open.reduce((a, x) => a + Math.max(0, x.f.left), 0);
+    const toPay = subs.reduce((a, x) => a + Math.max(0, x.f.left), 0);
+    const pending = sum(rows('payments_in').filter(x => x.approval === 'ממתין לאישור'), 'amount');
+    return `${h.top('יתרות', 'מי שילם, ולמי עוד צריך לשלם')}
+      <div class="kpis">
+        <div class="kpi"><b class="ltr">${h.esc(M(toCollect))}</b><span>נשאר לגבות מלקוחות</span></div>
+        <div class="kpi"><b class="ltr">${h.esc(M(toPay))}</b><span>נשאר לשלם לקבלנים וספקים</span></div>
+        <div class="kpi"><b class="ltr">${h.esc(M(pending))}</b><span>ממתין לאישור</span></div>
+      </div>
+      <section class="section"><div class="section__head"><h2>לקוחות: כמה נשאר לגבות</h2><a href="#/t/payments_in/new">+ תשלום</a></div>
+        <div class="card set">${open.length ? open.map(x => projectBox(x.p, true)).join('<hr class="fin__sep">') : '<p class="muted">אין יתרות פתוחות. הכל נגבה.</p>'}</div>
+        ${closed.length ? `<p class="muted fin-closed">${closed.length} פרויקטים שולמו במלואם</p>` : ''}</section>
+      <section class="section"><div class="section__head"><h2>קבלנים וספקים: כמה נשאר לשלם</h2><a href="#/t/payments_out/new">+ תשלום</a></div>
+        <div class="card set">${subs.length ? subs.map(x => subBox(x.s.id, null, x.s.name, `#/t/subs/${h.esc(x.s.id)}`)).join('<hr class="fin__sep">') : '<p class="muted">עוד אין הסכמים או תשלומים לקבלנים.</p>'}</div></section>`;
+  });
+
+  // ---------- מסך סקירה: כל הפרויקטים הפתוחים ביחד ----------
+  function projSubs(pid) {
+    const adj = rows('adjustments').filter(a => a.project === pid && a.side === 'מול קבלן או ספק' && agreed(a));
+    const committed = sum(rows('sub_deals').filter(d => d.project === pid), 'agreed') + sum(adj.filter(a => a.kind !== 'זיכוי'), 'amount') - sum(adj.filter(a => a.kind === 'זיכוי'), 'amount');
+    const paid = sum(rows('payments_out').filter(x => x.project === pid), 'amount');
+    return { committed, paid, left: committed - paid };
+  }
+  L.view('overview', () => {
+    const open = rows('projects').filter(p => p.stage !== 'נמסר')
+      .map(p => ({ p, f: projectFin(p), s: projSubs(p.id) })).sort((a, b) => b.f.total - a.f.total);
+    const T = k => open.reduce((a, x) => a + x.f[k], 0);
+    const S = k => open.reduce((a, x) => a + x.s[k], 0);
+    const total = T('total'), got = T('received'), wait = T('pending'), left = T('left');
+    const com = S('committed'), paid = S('paid'), subLeft = S('left');
+    const bar = (a, b, w = 0) => `<div class="sch__bar" role="img" aria-label="${pctTxt(a, b)}"><i style="width:${Math.min(100, pct(a, b))}%"></i>${w ? `<i class="w" style="width:${Math.min(100 - Math.min(100, pct(a, b)), pct(w, b))}%"></i>` : ''}</div>`;
+    const pz = (a, b) => b ? pctTxt(a, b) : '0%'; // גם בלי נתונים מראים 0%
+    const row = (label, v, of, cls = '') => line(label, M(v) + `  (${pz(v, of)})`, cls);
+    const pv = (v, of, note = '') => `<span class="ov-v"><b class="ltr">${h.esc(M(v))}</b><small>${pz(v, of)}${note ? ' ' + note : ''}</small></span>`;
+    const proj = x => `<a class="ov-p" href="#/t/projects/${h.esc(x.p.id)}">
+        <b>${h.esc(x.p.name)}</b>
+        <div class="ov-p__g">
+          <div><h4>מהלקוח</h4>
+            <p><span>שווה</span>${pv(x.f.total, x.f.total)}</p>
+            <p><span>קיבלתי</span>${pv(x.f.received, x.f.total)}</p>
+            <p class="s"><span>אמור לקבל</span>${pv(x.f.left, x.f.total)}</p></div>
+          <div><h4>לקבלנים</h4>
+            <p><span>התחייבתי</span>${pv(x.s.committed, x.f.total, 'מהשווי')}</p>
+            <p><span>שילמתי</span>${pv(x.s.paid, x.s.committed)}</p>
+            <p class="s"><span>נשאר לשלם</span>${pv(x.s.left, x.s.committed)}</p></div>
+        </div></a>`;
+    return `${h.top('סקירה', `${open.length} פרויקטים פתוחים`)}
+      <section class="ov-card">
+        <h2>מהלקוחות</h2>
+        <div class="ov-big"><span>כל הפרויקטים הפתוחים שווים ביחד</span><b class="ltr">${h.esc(M(total))}</b><small>${total ? '100%' : '0%'}</small></div>
+        ${bar(got, total, wait)}
+        ${row('קיבלתי', got, total, 'sch__got')}
+        ${wait ? row('ממתין לאישור', wait, total, 'fin__row--wait') : ''}
+        ${row('אני אמור לקבל', left, total, 'fin__row--big')}
+      </section>
+      <section class="ov-card">
+        <h2>לקבלני משנה וספקים</h2>
+        <div class="ov-big"><span>התחייבתי לשלם</span><b class="ltr">${h.esc(M(com))}</b><small>${pz(com, total)} משווי הפרויקטים הפתוחים</small></div>
+        ${bar(paid, com)}
+        ${row('כבר שילמתי', paid, com, 'sch__got')}
+        ${row('נשאר לשלם', subLeft, com, 'fin__row--big')}
+      </section>
+      <section class="section"><div class="section__head"><h2>לפי פרויקט</h2></div>
+        <div class="ov-list">${open.length ? open.map(proj).join('') : '<p class="muted">אין כרגע פרויקטים פתוחים.</p>'}</div></section>`;
+  });
+
+  // ---------- מסך דיבידנד: תיקייה לבני ותיקייה לחיים ----------
+  const PARTNERS = ['בני', 'חיים'];
+  const dFull = d => d ? new Date(d).toLocaleDateString('he-IL', { day: 'numeric', month: 'numeric', year: 'numeric' }) : '';
+  function partnerStats() {
+    const all = rows('withdrawals').slice().sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
+    const tot = Object.fromEntries(PARTNERS.map(n => [n, 0]));
+    const gapAfter = {}; // הפער בין השניים אחרי כל משיכה
+    all.forEach(w => { if (w.who in tot) tot[w.who] += num(w.amount); gapAfter[w.id] = tot[PARTNERS[0]] - tot[PARTNERS[1]]; });
+    return { all, tot, gapAfter };
+  }
+  const gapTxt = (me, other, d) => d === 0 ? 'אין פער, משכתם אותו סכום' : d > 0 ? `${me} משך ${M(d)} יותר מ${other}` : `${other} משך ${M(-d)} יותר מ${me}`;
+  L.view('dividend', params => {
+    if (!h.dividendUnlocked()) return h.dividendGate();
+    const { all, tot, gapAfter } = partnerStats();
+    const who = params.get('who');
+    if (who && PARTNERS.includes(who)) {
+      const other = PARTNERS.find(n => n !== who);
+      const mine = all.filter(w => w.who === who).reverse();
+      const sal = sum(mine.filter(w => w.kind === 'משכורת'), 'amount');
+      const div = sum(mine.filter(w => w.kind === 'דיבידנד'), 'amount');
+      const d = tot[who] - tot[other];
+      const sign = who === PARTNERS[0] ? 1 : -1;
+      const back = encodeURIComponent('#/x/dividend?who=' + who);
+      return `${h.top('התיקייה של ' + who, mine.length + ' משיכות', '#/x/dividend')}
+        <section class="ov-card">
+          <div class="ov-big"><span>סך הכל ${h.esc(who)} משך</span><b class="ltr">${h.esc(M(tot[who]))}</b></div>
+          ${line('משכורת', M(sal))}
+          ${line('דיבידנד', M(div))}
+          <p class="dv-gap ${d > 0 ? 'up' : d < 0 ? 'down' : ''}">${h.esc(gapTxt(who, other, d))}</p>
+        </section>
+        <a class="btn btn--primary cta__btn dv-add" href="#/t/withdrawals/new?who=${encodeURIComponent(who)}&back=${back}">${h.icon('plus')}משיכה חדשה של ${h.esc(who)}</a>
+        <section class="section"><div class="section__head"><h2>כל המשיכות</h2></div>
+          <div class="dv-list">${mine.length ? mine.map(w => {
+            const g = gapAfter[w.id] * sign;
+            return `<a class="dv-row" href="#/t/withdrawals/${h.esc(w.id)}">
+              <div class="dv-row__top"><b>${h.esc(w.kind || 'משיכה')}</b><b class="ltr">${h.esc(M(w.amount))}</b></div>
+              <div class="dv-row__sub"><span>${h.esc(dFull(w.date))} · ${h.esc(w.method || '')}</span></div>
+              <div class="dv-row__gap">הפער אחרי המשיכה הזו: <b class="ltr">${g === 0 ? '₪0' : (g > 0 ? '+' : '−') + h.esc(M(Math.abs(g)))}</b></div>
+            </a>`; }).join('') : `<div class="empty"><b>עוד אין משיכות</b>לוחצים על "משיכה חדשה" כדי להוסיף.</div>`}</div></section>`;
+    }
+    const d = tot[PARTNERS[0]] - tot[PARTNERS[1]];
+    return `${h.top('דיבידנד', 'המשיכות של בני וחיים')}
+      <p class="dv-gap dv-gap--top">${h.esc(gapTxt(PARTNERS[0], PARTNERS[1], d))}</p>
+      <div class="dv-folders">${PARTNERS.map(n => {
+        const mine = all.filter(w => w.who === n);
+        const last = mine[mine.length - 1];
+        return `<a class="dv-folder" href="#/x/dividend?who=${encodeURIComponent(n)}">
+          <span class="dv-folder__ic">${h.icon('folder')}</span>
+          <span class="dv-folder__main"><b>${h.esc(n)}</b><small>${mine.length} משיכות${last ? ' · אחרונה ב-' + h.esc(dFull(last.date)) : ''}</small></span>
+          <b class="ltr dv-folder__sum">${h.esc(M(tot[n]))}</b>
+        </a>`; }).join('')}</div>`;
+  });
+
+
+
+  // ---------- סדר תשלומים עם V ----------
+  const ROLE_OK = () => true; // אופליין: אין תפקידים, תשלום מלקוח נשמר כ"אושר"
+  const isoToday = () => new Date().toLocaleDateString('sv-SE');
+  const schedOf = pid => rows('schedule').filter(x => x.project === pid).sort((a, b) => (num(a.n) || 999) - (num(b.n) || 999) || new Date(a.created_at) - new Date(b.created_at));
+  const payOf = (field, id) => rows('payments_in').find(x => x[field] === id && x.approval !== 'נדחה');
+  function tickHtml(kind, line, pay) {
+    const st = !pay ? 'no' : pay.approval === 'אושר' ? 'ok' : 'wait';
+    const tip = st === 'no' ? 'סימון: התשלום התקבל' : st === 'ok' ? 'התקבל ואושר' : 'התקבל, ממתין לאישור';
+    return `<button type="button" class="tick tick--${st}" data-tick="${kind}" data-id="${h.esc(line.id)}" aria-label="${h.esc(tip)}" title="${h.esc(tip)}">${st === 'no' ? '' : h.icon('check')}</button>`;
+  }
+  const dShort = d => d ? new Date(d).toLocaleDateString('he-IL', { day: 'numeric', month: 'numeric', year: '2-digit' }) : '';
+  function lineHtml(kind, line, label, amount, sub, base) {
+    const pay = payOf(kind === 'adj' ? 'adj' : 'milestone', line.id);
+    const href = pay ? `#/t/payments_in/${h.esc(pay.id)}` : kind === 'adj' ? `#/t/adjustments/${h.esc(line.id)}` : `#/t/schedule/${h.esc(line.id)}/edit`;
+    const how = pay ? h.esc([pay.date ? 'שולם ' + dShort(pay.date) : 'שולם', pay.method].filter(Boolean).join(' · ')) + (pay.created_at ? '<br>' + h.esc('סומן V ב-' + dShort(pay.created_at)) : '') : '';
+    const note = pay ? (pay.approval === 'אושר' ? how : how + '<br><b class="sch__wait">ממתין לאישור</b>') : sub;
+    return `<div class="sch__row ${pay ? (pay.approval === 'אושר' ? 'is-ok' : 'is-wait') : ''}">
+      ${tickHtml(kind, line, pay)}
+      <a class="sch__txt" href="${href}"><b>${h.esc(label)}</b>${note ? `<small>${note}</small>` : ''}</a>
+      <span class="sch__amt"><b class="ltr">${h.esc(M(amount))}</b>${base ? `<small>${pctTxt(amount, base)}</small>` : ''}</span></div>`;
+  }
+  // ---------- כמה מכל שלב תשלום להעביר לקבלן משנה ----------
+  const paidOutOf = mid => rows('payments_out').find(x => x.milestone === mid);
+  const subName = id => (byId('subs', id) || {}).name || '';
+  const subOfLine = l => l.sub || (byId('projects', l.project) || {}).main_sub || '';
+  function partsHtml(l, back) {
+    const amt = num(l.sub_amount);
+    const edit = `#/t/schedule/${h.esc(l.id)}/edit?back=${encodeURIComponent(location.hash.split('?')[0])}`;
+    if (!amt) return `<div class="sch__parts"><a class="sch__part-add" href="${edit}">${h.icon('plus')}כמה מזה לקבלן משנה?</a></div>`;
+    const out = paidOutOf(l.id);
+    const sid = subOfLine(l);
+    const how = out ? h.esc([out.date ? 'הועבר ' + dShort(out.date) : 'הועבר', out.method].filter(Boolean).join(' · ')) : sid ? 'עוד לא הועבר' : 'עוד לא נבחר קבלן משנה';
+    return `<div class="sch__parts"><div class="sch__part ${out ? 'is-ok' : ''}">
+      <button type="button" class="tick tick--${out ? 'ok' : 'no'}" data-subtick="${h.esc(l.id)}" aria-label="${out ? 'הועבר לקבלן המשנה' : 'סימון: הועבר לקבלן המשנה'}" title="${out ? 'הועבר לקבלן המשנה' : 'סימון: הועבר לקבלן המשנה'}">${out ? h.icon('check') : ''}</button>
+      <a class="sch__txt" href="${out ? `#/t/payments_out/${h.esc(out.id)}` : edit}"><b>קבלן משנה${sid ? ': ' + h.esc(subName(sid)) : ''}</b><small>${how}</small></a>
+      <span class="sch__amt"><b class="ltr">${h.esc(M(amt))}</b></span></div></div>`;
+  }
+
+  function scheduleSection(p, withName) {
+    const back = '&back=' + encodeURIComponent(location.hash.split('?')[0]);
+    const f = projectFin(p);
+    const lines = schedOf(p.id);
+    const planned = sum(lines, 'amount');
+    const adds = rows('adjustments').filter(a => a.project === p.id && a.side !== 'מול קבלן או ספק' && a.status !== 'בוטל');
+    const plus = adds.filter(a => a.kind !== 'זיכוי');
+    const minus = adds.filter(a => a.kind === 'זיכוי');
+    const newAdj = k => `#/t/adjustments/new?project=${encodeURIComponent(p.id)}&side=${encodeURIComponent('מול הלקוח')}&kind=${encodeURIComponent(k)}&status=${encodeURIComponent('מאושר')}&date=${isoToday()}${back}`;
+    const more = (href, label) => `<a class="sch__more" href="${href}">${h.icon('plus')}${label}</a>`;
+    const gap = num(p.contract) - planned;
+    const okPlus = plus.filter(agreed);
+    const payAdj = st => sum(rows('payments_in').filter(x => x.approval === st && okPlus.some(a => a.id === x.adj)), 'amount');
+    const addRecv = payAdj('אושר'), addWait = payAdj('ממתין לאישור');
+    const approveBtn = a => `<button type="button" class="sch__ok" data-adj-ok="${h.esc(a.id)}">אישור</button>`;
+    const offRow = (a, sign) => `<div class="sch__row is-off">${approveBtn(a)}<a class="sch__txt" href="#/t/adjustments/${h.esc(a.id)}"><b>${h.esc(a.what)}</b><small>הוצע, עוד לא אושר. לא נכנס לסך הכל</small></a><span class="sch__amt"><b class="ltr">${sign}${h.esc(M(a.amount))}</b></span></div>`;
+    return `<section class="section"><div class="section__head"><h2>${withName ? h.esc(p.name) : 'חוזה וסדר תשלומים'}</h2><a href="#/t/projects/${h.esc(p.id)}/edit">עריכת חוזה</a></div>
+      <div class="card set sch">
+        <div class="sch__contract"><span>סכום החוזה</span><b class="ltr">${h.esc(M(p.contract))}</b></div>
+        <div class="sch__group"><h3>סדר התשלומים</h3></div>
+        ${lines.length ? lines.map(l => lineHtml('m', l, l.what, l.amount, '', f.contract) + partsHtml(l, back)).join('') : '<p class="muted sch__none">עוד אין שלבי תשלום.</p>'}
+        ${more(`#/t/schedule/new?project=${encodeURIComponent(p.id)}&n=${lines.length + 1}${back}`, 'עוד תשלום')}
+        ${lines.length && gap !== 0 && num(p.contract) ? `<p class="sch__warn">${gap > 0 ? `סדר התשלומים קטן מהחוזה ב-${h.esc(M(gap))}` : `סדר התשלומים גדול מהחוזה ב-${h.esc(M(-gap))}`}</p>` : ''}
+        <div class="sch__group sch__group--add"><h3>תוספות</h3></div>
+        ${plus.length ? plus.map(a => agreed(a) ? lineHtml('adj', a, a.what, a.amount, '', f.contract) : offRow(a, '')).join('') : ''}
+        ${okPlus.length ? `<div class="sch__subsum">
+          <div><span>סך התוספות שאושרו</span><b class="ltr">${h.esc(M(f.add))}</b></div>
+          <div class="g"><span>מתוכן התקבל</span><b class="ltr">${h.esc(M(addRecv))}${f.add ? ` (${pctTxt(addRecv, f.add)})` : ''}</b></div>
+          ${addWait ? `<div class="w"><span>ממתין לאישור</span><b class="ltr">${h.esc(M(addWait))}</b></div>` : ''}
+          <div><span>נשאר לגבות על תוספות</span><b class="ltr">${h.esc(M(f.add - addRecv))}</b></div>
+        </div>` : ''}
+        ${more(newAdj('תוספת'), 'תוספת')}
+        <div class="sch__group sch__group--add"><h3>זיכויים</h3></div>
+        ${minus.length ? `${minus.map(a => !agreed(a) ? offRow(a, '−') : `<div class="sch__row"><span class="tick tick--off"></span><a class="sch__txt" href="#/t/adjustments/${h.esc(a.id)}"><b>${h.esc(a.what)}</b></a><span class="sch__amt"><b class="ltr">−${h.esc(M(a.amount))}</b>${f.contract ? `<small>${pctTxt(a.amount, f.contract)}</small>` : ''}</span></div>`).join('')}` : ''}
+        ${more(newAdj('זיכוי'), 'זיכוי')}
+        ${minus.some(agreed) ? `<div class="sch__subsum"><div><span>סך הזיכויים שאושרו</span><b class="ltr">−${h.esc(M(f.cred))}</b></div></div>` : ''}
+        <div class="sch__sum">
+          ${line('סכום החוזה', M(f.contract))}
+          ${line('תוספות שאושרו', '+' + M(f.add))}
+          ${f.cred ? line('זיכויים שאושרו', '−' + M(f.cred)) : ''}
+          ${line('סך הכל לתשלום', M(f.total), 'fin__row--strong')}
+          <div class="sch__bar" role="img" aria-label="התקבל ${pctTxt(f.received, f.total)}"><i style="width:${Math.min(100, pct(f.received, f.total))}%"></i><i class="w" style="width:${Math.min(100 - Math.min(100, pct(f.received, f.total)), pct(f.pending, f.total))}%"></i></div>
+          ${line('התקבל ואושר', M(f.received) + (f.total ? `  (${pctTxt(f.received, f.total)})` : ''), 'sch__got')}
+          ${f.pending ? line('ממתין לאישור', M(f.pending) + `  (${pctTxt(f.pending, f.total)})`, 'fin__row--wait') : ''}
+          ${line('נשאר לגבות', M(f.left) + (f.total ? `  (${pctTxt(f.left, f.total)})` : ''), 'fin__row--big')}
+        </div>
+      </div></section>`;
+  }
+
+  // חלון קטן אחרי V: מתי התקבל ואיך
+  const METHODS = ['העברה בנקאית', 'צ׳ק', 'מזומן', 'אשראי'];
+  function askPay(title, amount, prev = {}, out = false) {
+    return new Promise(done => {
+      const wrap = document.createElement('div');
+      wrap.className = 'pay-sheet';
+      wrap.innerHTML = `<form class="pay-sheet__box card" novalidate>
+        <h3>${h.esc(title)}</h3>${amount ? `<p class="pay-sheet__amt ltr">${h.esc(M(amount))}</p>` : ''}
+        <div class="f"><label for="ps-date">${out ? 'מתי הועבר' : 'מתי התקבל'}</label><input id="ps-date" name="date" type="date" value="${h.esc(prev.date || isoToday())}"></div>
+        <div class="f"><span>${out ? 'איך הועבר הכסף' : 'איך התקבל הכסף'}</span><div class="pills">${METHODS.map(m => `<label><input type="radio" name="method" value="${m}" ${prev.method === m ? 'checked' : ''}>${m}</label>`).join('')}</div><span class="err" hidden>${out ? 'בוחרים איך הועבר הכסף' : 'בוחרים איך התקבל הכסף'}</span></div>
+        <div class="btn-row"><button type="button" class="btn btn--ghost" data-ps-cancel>ביטול</button><button class="btn btn--primary" type="submit">${h.icon('check')}${out ? 'הועבר' : 'התקבל'}</button></div>
+      </form>`;
+      const close = v => { wrap.remove(); done(v); };
+      wrap.addEventListener('click', e => { if (e.target === wrap || e.target.closest('[data-ps-cancel]')) close(null); });
+      wrap.querySelector('form').addEventListener('submit', e => {
+        e.preventDefault(); e.stopPropagation();
+        const f = e.target;
+        const method = f.querySelector('[name=method]:checked')?.value;
+        if (!method) { f.querySelector('.err').hidden = false; return; }
+        close({ date: f.querySelector('[name=date]').value || isoToday(), method });
+      });
+      document.body.append(wrap);
+    });
+  }
+
+  // אישור תוספת או זיכוי שהוצעו
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('[data-adj-ok]');
+    if (!b) return;
+    const a = byId('adjustments', b.dataset.adjOk);
+    if (!a) return;
+    try { await h.save('adjustments', { ...a, status: 'מאושר' }); h.render(); h.toast(a.kind === 'זיכוי' ? 'אושר. הזיכוי ירד מהסך הכל של הפרויקט' : 'אושר. התוספת נוספה לסך הכל של הפרויקט'); } catch (err) { h.toast(err.message || 'האישור נכשל'); }
+  });
+
+  // השם הישן "מוסכם" מתעדכן ל"מאושר" ברשומות קיימות (פעם אחת, בשקט)
+  const migrate = setInterval(async () => {
+    const list = h.rows && h.rows.adjustments;
+    if (!list) return;
+    clearInterval(migrate);
+    for (const a of list.filter(x => x.status === 'מוסכם')) { try { await h.save('adjustments', { ...a, status: 'מאושר' }); } catch { /* נשאר כמו שהוא, וממילא נחשב כמאושר */ } }
+  }, 1500);
+
+  // לחיצה על V
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('[data-tick]');
+    if (!b) return;
+    e.preventDefault();
+    const kind = b.dataset.tick;
+    const ln = kind === 'adj' ? byId('adjustments', b.dataset.id) : byId('schedule', b.dataset.id);
+    if (!ln) return;
+    const field = kind === 'adj' ? 'adj' : 'milestone';
+    const pay = payOf(field, ln.id);
+    try {
+      if (!pay) {
+        const got = await askPay(ln.what, ln.amount);
+        if (!got) return;
+        const mgr = ROLE_OK();
+        await h.save('payments_in', { project: ln.project, for: kind === 'adj' ? 'תוספת: ' + ln.what : ln.what, amount: num(ln.amount), date: got.date, method: got.method, approval: mgr ? 'אושר' : 'ממתין לאישור', [field]: ln.id });
+        h.render();
+        h.toast('נרשם שהתשלום התקבל');
+        return;
+      }
+      if (pay.approval === 'ממתין לאישור' && ROLE_OK()) {
+        await h.save('payments_in', { ...pay, approval: 'אושר' });
+        h.render(); h.toast('התשלום אושר');
+        return;
+      }
+      if (pay.approval === 'אושר') { /* באופליין אין תפקידים: אפשר לבטל סימון V */ }
+      if (!confirm('לבטל את הסימון? התשלום יימחק מהרשימה.')) return;
+      await h.remove('payments_in', pay.id);
+      h.render();
+      h.toast('הסימון בוטל', async () => { await h.save('payments_in', pay); h.render(); });
+    } catch (err) { h.toast(err.message || 'הפעולה נכשלה'); }
+  });
+
+  // לחיצה על V של העברה לקבלן: נרשם תשלום לקבלן (או מתבטל)
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('[data-subtick]');
+    if (!b) return;
+    e.preventDefault();
+    const l = byId('schedule', b.dataset.subtick);
+    if (!l) return;
+    const out = paidOutOf(l.id);
+    try {
+      if (!out) {
+        const sid = subOfLine(l);
+        if (!sid) { h.toast('קודם בוחרים קבלן משנה'); location.hash = `#/t/schedule/${l.id}/edit?back=${encodeURIComponent(location.hash.split('?')[0])}`; return; }
+        const got = await askPay('הועבר לקבלן משנה ' + subName(sid), l.sub_amount, {}, true);
+        if (!got) return;
+        await h.save('payments_out', { sub: sid, project: l.project, for: 'מתוך: ' + (l.what || 'שלב תשלום'), amount: num(l.sub_amount), date: got.date, method: got.method, milestone: l.id });
+        h.render(); h.toast('נרשם שהכסף הועבר לקבלן המשנה');
+        return;
+      }
+      if (!confirm('לבטל את הסימון? התשלום לקבלן המשנה יימחק מהרשימה.')) return;
+      await h.remove('payments_out', out.id);
+      h.render();
+      h.toast('הסימון בוטל', async () => { await h.save('payments_out', out); h.render(); });
+    } catch (err) { h.toast(err.message || 'הפעולה נכשלה'); }
+  });
+
+  // ---------- לקוח חדש: פרטים, חוזה וסדר תשלומים במסך אחד ----------
+  const inp = (name, label, opts = {}) => `<div class="f" data-f="${name}"><label for="nc-${name}">${label}${opts.req ? ' <i>*</i>' : ''}</label>${opts.money
+    ? `<div class="money-in"><input id="nc-${name}" name="${name}" type="text" inputmode="decimal" dir="ltr" value="${h.esc(opts.v || '')}"><b>₪</b></div>`
+    : `<input id="nc-${name}" name="${name}" type="${opts.type || 'text'}" ${opts.attrs || ''} value="${h.esc(opts.v || '')}">`}<span class="err" hidden></span></div>`;
+  const KINDS = ['שיפוץ', 'תוספת בנייה', 'הרחבה', 'שיפוץ חוץ'];
+  const PH = { pay: 'על מה (למשל: חשמל)', add: 'על מה התוספת', cred: 'על מה הזיכוי' };
+  const schRow = (what = '', amount = '', kind = 'pay') => `<div class="nc-row" data-kind="${kind}">${kind === 'cred' ? '<span class="tick tick--off nc-minus">−</span>' : '<button type="button" class="tick tick--no" data-nc-tick aria-pressed="false" aria-label="התקבל" title="סימון: התשלום הזה כבר התקבל"></button>'}<input name="sw" placeholder="${PH[kind]}" value="${h.esc(what)}"><div class="money-in"><input name="sa" inputmode="decimal" dir="ltr" placeholder="0" value="${h.esc(amount)}"><b>₪</b></div><button type="button" class="nc-del" data-nc-del aria-label="מחיקת שורה">${h.icon('trash')}</button>${kind === 'pay' ? `<label class="nc-sub"><span>מתוך זה לקבלן משנה</span><span class="money-in"><input name="ss" inputmode="decimal" dir="ltr" placeholder="0"><b>₪</b></span></label>` : ''}</div>`;
+
+  L.view('newclient', params => {
+    const c = byId('customers', params.get('customer'));
+    const start = [['מקדמה בחתימת חוזה', ''], ['', ''], ['', ''], ['מסירה', '']];
+    return `${h.top(c ? 'חוזה חדש' : 'לקוח חדש', c ? c.name : 'פרטים, חוזה וסדר תשלומים', c ? `#/t/customers/${h.esc(c.id)}` : '#/')}
+      <form class="form nc" data-nc="${c ? h.esc(c.id) : ''}" novalidate>
+        ${c ? '' : `<section class="card set"><h3><span class="nc-n">1</span>פרטי הלקוח</h3>
+          ${inp('name', 'שם', { req: 1 })}
+          ${inp('idnum', 'תעודת זהות', { req: 1, attrs: 'inputmode="numeric" dir="ltr" maxlength="9" placeholder="9 ספרות"' })}
+          ${inp('phone', 'פלאפון', { req: 1, type: 'tel', attrs: 'inputmode="tel" dir="ltr" placeholder="050-0000000"' })}
+          ${inp('address', 'כתובת (רחוב ומספר)', { req: 1 })}
+          ${inp('apt', 'מספר דירה', { req: 1, attrs: 'placeholder="למשל 12, או: בית פרטי"' })}
+          ${inp('city', 'עיר', { req: 1 })}
+        </section>`}
+        <section class="card set"><h3><span class="nc-n">${c ? 1 : 2}</span>העבודה והחוזה</h3>
+          <div class="f" data-f="kind"><span>סוג העבודה</span><div class="pills">${KINDS.map((k, i) => `<label><input type="radio" name="kind" value="${k}" ${i ? '' : 'checked'}>${k}</label>`).join('')}</div></div>
+          ${inp('what', 'שם הפרויקט (לא חובה)', { attrs: 'placeholder="למשל: תוספת קומה"' })}
+          ${inp('contract', 'סכום הפרויקט בכללותו', { req: 1, money: 1 })}
+          <div class="f" data-f="main_sub"><label for="nc-main_sub">קבלן משנה על כל העבודה (לא חובה)</label><select id="nc-main_sub" name="main_sub"><option value="">עוד לא נבחר</option>${rows('subs').filter(x => x.kind !== 'ספק').sort((a, b) => String(a.name).localeCompare(String(b.name), 'he')).map(x => `<option value="${h.esc(x.id)}">${h.esc(x.name)}</option>`).join('')}</select></div>
+        </section>
+        <section class="card set"><h3><span class="nc-n">${c ? 2 : 3}</span>סדר התשלומים</h3>
+          <p class="muted nc-hint">כותבים כל תשלום, על מה הוא וכמה, ומתחת כמה ממנו להעביר לקבלן משנה. כשהכסף מגיע מסמנים V, ורושמים מתי ואיך הוא התקבל.</p>
+          <div class="btn-row nc-quick"><button type="button" class="chip-btn" data-nc-split="20,40,30,10">20% · 40% · 30% · 10%</button><button type="button" class="chip-btn" data-nc-split="10,30,30,20,10">5 תשלומים</button></div>
+          <div class="nc-rows">${start.map(r => schRow(...r)).join('')}</div>
+          <div class="nc-grp"><h4>תוספות</h4><div class="nc-adds"></div></div>
+          <div class="nc-grp"><h4>זיכויים</h4><div class="nc-creds"></div></div>
+          <div class="nc-more">
+            <button type="button" class="btn btn--ghost btn--sm" data-nc-add="pay">${h.icon('plus')}עוד תשלום</button>
+            <button type="button" class="btn btn--ghost btn--sm" data-nc-add="add">${h.icon('plus')}תוספת</button>
+            <button type="button" class="btn btn--ghost btn--sm" data-nc-add="cred">${h.icon('plus')}זיכוי</button>
+          </div>
+          <div class="nc-sum" data-nc-sum><span>כותבים את סכום החוזה, ואז מחלקים אותו לתשלומים</span></div>
+        </section>
+        ${c ? '' : `<p class="muted nc-lead">רק פנייה, עוד בלי חוזה? <a href="#/t/customers/new?stage=${encodeURIComponent('ליד חדש')}">שמירה כליד</a></p>`}
+        <div style="height:70px"></div>
+        <div class="savebar"><a class="btn btn--ghost" href="${c ? `#/t/customers/${h.esc(c.id)}` : '#/'}">ביטול</a><button class="btn btn--primary" type="submit">${h.icon('check')}שמירה</button></div>
+      </form>`;
+  });
+
+  const parseMoney = v => { const n = Number(String(v || '').replace(/[^\d.]/g, '')); return isFinite(n) ? n : 0; };
+  function ncSum(form) {
+    const box = form.querySelector('[data-nc-sum]');
+    if (!box) return;
+    const contract = parseMoney(form.querySelector('[name=contract]').value);
+    form.querySelectorAll('.nc-row').forEach(r => {
+      let el = r.querySelector('.nc-pct');
+      if (!el) { r.insertAdjacentHTML('beforeend', '<em class="nc-pct"></em>'); el = r.querySelector('.nc-pct'); }
+      el.textContent = contract ? pctTxt(parseMoney(r.querySelector('[name=sa]').value), contract) : '';
+    });
+    const tot = k => [...form.querySelectorAll(`.nc-row[data-kind="${k}"] [name=sa]`)].reduce((a, i) => a + parseMoney(i.value), 0);
+    const planned = tot('pay'), adds = tot('add'), creds = tot('cred');
+    const gap = contract - planned;
+    box.className = 'nc-sum ' + (contract && gap === 0 ? 'is-ok' : contract ? 'is-gap' : '');
+    box.innerHTML = `<span>חולק <b class="ltr">${h.esc(M(planned))}</b> מתוך <b class="ltr">${h.esc(M(contract))}</b></span>${contract ? (gap === 0 ? '<em>מסתדר בדיוק</em>' : gap > 0 ? `<em>נשאר לחלק ${h.esc(M(gap))}</em>` : `<em>יותר מהחוזה ב-${h.esc(M(-gap))}</em>`) : ''}${adds || creds ? `<span class="nc-sum__all">${adds ? `<span>תוספות</span><b class="ltr">+${h.esc(M(adds))}</b>` : ''}${creds ? `<span>זיכויים</span><b class="ltr">−${h.esc(M(creds))}</b>` : ''}<span>סך הכל לתשלום</span><b class="ltr">${h.esc(M(contract + adds - creds))}</b></span>` : ''}`;
+  }
+  document.addEventListener('input', e => { const f = e.target.closest('[data-nc]'); if (f) ncSum(f); });
+  document.addEventListener('click', e => {
+    const form = e.target.closest('[data-nc]');
+    if (!form) return;
+    const rowsBox = form.querySelector('.nc-rows');
+    const addBtn = e.target.closest('[data-nc-add]');
+    if (addBtn) { const k = addBtn.dataset.ncAdd; const box = form.querySelector(k === 'add' ? '.nc-adds' : k === 'cred' ? '.nc-creds' : '.nc-rows'); box.insertAdjacentHTML('beforeend', schRow('', '', k)); box.lastElementChild.querySelector('input').focus(); ncSum(form); return; }
+    const tk = e.target.closest('[data-nc-tick]');
+    if (tk) {
+      const row = tk.closest('.nc-row');
+      const setTick = (on, got) => { tk.setAttribute('aria-pressed', on); tk.className = 'tick ' + (on ? 'tick--ok' : 'tick--no'); tk.innerHTML = on ? h.icon('check') : ''; row.dataset.date = got ? got.date : ''; row.dataset.method = got ? got.method : ''; const n = row.querySelector('.nc-got'); if (n) n.remove(); if (got) row.insertAdjacentHTML('beforeend', `<small class="nc-got">שולם ${h.esc(dShort(got.date))} · ${h.esc(got.method)} · סומן V היום</small>`); };
+      if (tk.getAttribute('aria-pressed') === 'true') { setTick(false); return; }
+      askPay(row.querySelector('[name=sw]').value.trim() || 'תשלום', parseMoney(row.querySelector('[name=sa]').value)).then(got => { if (got) setTick(true, got); });
+      return;
+    }
+    const del = e.target.closest('[data-nc-del]');
+    if (del) { const box = del.closest('.nc-rows, .nc-adds, .nc-creds'); if (!box.classList.contains('nc-rows') || box.children.length > 1) del.closest('.nc-row').remove(); ncSum(form); return; }
+    const sp = e.target.closest('[data-nc-split]');
+    if (sp) {
+      const contract = parseMoney(form.querySelector('[name=contract]').value);
+      if (!contract) { h.toast('קודם כותבים את סכום החוזה'); form.querySelector('[name=contract]').focus(); return; }
+      const parts = sp.dataset.ncSplit.split(',').map(Number);
+      const names = parts.length === 4 ? ['מקדמה בחתימת חוזה', 'סיום שלד', 'סיום טיח ואינסטלציה', 'מסירה'] : ['מקדמה בחתימת חוזה', 'סיום שלד', 'סיום טיח ואינסטלציה', 'סיום ריצוף', 'מסירה'];
+      let used = 0;
+      rowsBox.innerHTML = parts.map((pc, i) => { const a = i === parts.length - 1 ? contract - used : Math.round(contract * pc / 100); used += a; return schRow(names[i], a); }).join('');
+      ncSum(form);
+    }
+  });
+  document.addEventListener('submit', async e => {
+    const form = e.target.closest('[data-nc]');
+    if (!form) return;
+    e.preventDefault();
+    const val = n => (form.querySelector(`[name=${n}]`)?.value || '').trim();
+    const bad = (n, msg) => { const box = form.querySelector(`[data-f="${n}"]`); if (!box) return; box.classList.toggle('bad', !!msg); const er = box.querySelector('.err'); er.hidden = !msg; er.textContent = msg || ''; };
+    let first = null;
+    const check = (n, msg) => { bad(n, msg); if (msg && !first) first = form.querySelector(`[data-f="${n}"]`); };
+    let cust = byId('customers', form.dataset.nc);
+    if (!cust) {
+      ['name', 'address', 'apt', 'city'].forEach(n => check(n, val(n) ? '' : 'שדה חובה'));
+      const tz = val('idnum');
+      const dup = tz && rows('customers').find(x => h.digits(x.idnum) === h.digits(tz));
+      check('idnum', !tz ? 'שדה חובה' : !h.validTz(tz) ? 'מספר תעודת הזהות לא תקין. בדקו את הספרות' : dup ? `כבר יש לקוח עם תעודת הזהות הזו: ${dup.name}` : '');
+      check('phone', !val('phone') ? 'שדה חובה' : h.digits(val('phone')).length < 9 ? 'מספר טלפון לא תקין' : '');
+    }
+    const contract = parseMoney(val('contract'));
+    check('contract', contract ? '' : 'שדה חובה');
+    if (first) { first.scrollIntoView({ block: 'center' }); return; }
+    const read = k => [...form.querySelectorAll(`.nc-row[data-kind="${k}"]`)].map(r => ({ what: r.querySelector('[name=sw]').value.trim(), amount: parseMoney(r.querySelector('[name=sa]').value), sub: parseMoney(r.querySelector('[name=ss]')?.value), paid: r.querySelector('[data-nc-tick]')?.getAttribute('aria-pressed') === 'true', date: r.dataset.date, method: r.dataset.method })).filter(l => l.what || l.amount);
+    const lines = read('pay'), adds = read('add'), creds = read('cred');
+    if (!lines.length) { h.toast('צריך לכתוב לפחות תשלום אחד בסדר התשלומים'); form.querySelector('.nc-rows').scrollIntoView({ block: 'center' }); return; }
+    const noName = lines.concat(adds, creds).find(l => !l.what || !l.amount);
+    if (noName) { h.toast('בכל שורה צריך לכתוב על מה ואת הסכום'); return; }
+    const planned = lines.reduce((a, l) => a + l.amount, 0);
+    if (planned !== contract && !confirm(`סדר התשלומים מסתכם ב-${M(planned)}, וסכום הפרויקט ${M(contract)}. לשמור בכל זאת?`)) return;
+    const btn = form.querySelector('[type=submit]');
+    btn.disabled = true;
+    try {
+      if (!cust) cust = await h.save('customers', { name: val('name'), idnum: h.digits(val('idnum')), phone: val('phone'), address: val('address'), apt: val('apt'), city: val('city'), stage: 'לקוח פעיל' });
+      else if (cust.stage !== 'לקוח פעיל') await h.save('customers', { ...cust, stage: 'לקוח פעיל' });
+      const kind = form.querySelector('[name=kind]:checked')?.value || '';
+      const lastName = cust.name;
+      const proj = await h.save('projects', { name: val('what') ? `${val('what')} – ${lastName}` : `${kind} – ${lastName}`, customer: cust.id, address: fullAddr(cust), kind, stage: 'לפני התחלה', contract, main_sub: val('main_sub') });
+      for (let i = 0; i < lines.length; i++) {
+        const m = await h.save('schedule', { project: proj.id, n: i + 1, what: lines[i].what, amount: lines[i].amount, sub_amount: lines[i].sub || '' });
+        if (lines[i].paid) await h.save('payments_in', { project: proj.id, for: m.what, amount: m.amount, date: lines[i].date || isoToday(), method: lines[i].method || '', approval: ROLE_OK() ? 'אושר' : 'ממתין לאישור', milestone: m.id });
+      }
+      for (const [list, k] of [[adds, 'תוספת'], [creds, 'זיכוי']]) {
+        for (const l of list) {
+          const a = await h.save('adjustments', { project: proj.id, side: 'מול הלקוח', kind: k, what: l.what, amount: l.amount, date: isoToday(), status: 'מאושר' });
+          if (l.paid) await h.save('payments_in', { project: proj.id, for: 'תוספת: ' + a.what, amount: a.amount, date: l.date || isoToday(), method: l.method || '', approval: ROLE_OK() ? 'אושר' : 'ממתין לאישור', adj: a.id });
+        }
+      }
+      location.hash = `#/t/customers/${cust.id}`;
+      setTimeout(() => h.toast('הלקוח והחוזה נשמרו'), 30);
+    } catch (err) { btn.disabled = false; h.toast(err.message || 'השמירה נכשלה'); }
+  });
+
+  // לקוח חדש תמיד עובר דרך המסך המלא (חוץ מליד, שמגיע עם ?stage=)
+  const toWizard = () => {
+    if (location.hash === '#/t/customers/new') location.replace('#/x/newclient');
+    if (location.hash === '#/t/withdrawals') location.replace('#/x/dividend');
+  };
+  window.addEventListener('hashchange', toWizard);
+  toWizard();
+
+  // רשימת הלקוחות: רק חיפוש ורשימה, בלי שורת הסינון ובלי מעבר ללוח (בני ביקש)
+  const plainCustomers = () => setTimeout(() => {
+    if (location.hash.split('?')[0] !== '#/t/customers') return;
+    const all = document.querySelector('.chips [data-filter="customers"][data-v=""]');
+    if (all && !all.classList.contains('on')) { all.click(); return; }
+    const list = document.querySelector('.toolbar [data-mode="customers"][data-v="list"]');
+    if (list && !list.classList.contains('on')) list.click();
+  }, 30);
+  window.addEventListener('hashchange', plainCustomers);
+  plainCustomers();
+
+  // ---------- עיצוב התוספות ----------
+  const css = `
+  .kpi:not(:first-child) b.ltr { font-size: clamp(17px, 4.8vw, 26px) !important; white-space: nowrap; }
+  .kpi:first-child b.ltr { font-size: clamp(30px, 9vw, 42px); }
+  @media (min-width: 900px) { .kpi:not(:first-child) b.ltr { font-size: 26px !important; } }
+  .fin { display: grid; gap: 6px; }
+  .fin__title { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 4px; }
+  .fin__title b { font-size: 17px; }
+  .fin__row { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; color: var(--muted); }
+  .fin__row b { color: var(--text); font-weight: 700; }
+  .fin__row--strong { padding-top: 6px; border-top: 1px dashed var(--line); }
+  .fin__row--strong b, .fin__row--strong span { color: var(--text); font-weight: 800; }
+  .fin__row--wait b { color: var(--c-yellow); }
+  .fin__row--big { font-size: 17px; }
+  .fin__row--big span { color: var(--text); font-weight: 700; }
+  .fin__row--big b { font-size: 20px; font-weight: 900; }
+  .fin__sep { border: 0; border-top: 1px solid var(--line); margin: 14px 0; }
+  .fin-note { font-size: 15px; border-inline-start: 4px solid var(--c-yellow); }
+  .fin-closed { margin-top: 8px; font-size: 14px; }
+
+  .sch { display: grid; gap: 0; }
+  .sch__contract { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 12px; border-bottom: 3px solid var(--accent); }
+  .sch__contract span { font-weight: 700; }
+  .sch__contract b { font-size: 22px; font-weight: 900; }
+  .sch__group { display: flex; justify-content: space-between; align-items: center; margin: 16px 0 4px; }
+  .sch__group h3 { font-size: 16px; font-weight: 800; margin: 0; }
+  .sch__group a { font-weight: 700; color: var(--accent); text-decoration: none; padding: 6px 2px; }
+  .sch__group--add { padding-top: 12px; border-top: 1px dashed var(--line); }
+  .sch__row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .sch__txt { flex: 1; min-width: 0; color: inherit; text-decoration: none; }
+  .sch__txt b { display: block; font-weight: 700; }
+  .sch__txt small { display: block; color: var(--muted); font-size: 14px; }
+  .sch__amt { font-weight: 800; white-space: nowrap; }
+  .sch__row.is-ok .sch__amt { color: var(--c-green); }
+  .sch__row.is-ok .sch__txt b { color: var(--muted); }
+  .sch__wait { color: var(--c-yellow); font-weight: 700; display: inline; }
+  .sch__row.is-off { opacity: .75; }
+  .chips:has([data-filter="customers"]), .toolbar:has([data-mode="customers"]) { display: none; }
+  .top .gear { background: transparent; box-shadow: none; backdrop-filter: none; color: var(--text); }
+  .top .gear svg { width: 26px; height: 26px; }
+  .sch__parts { padding: 2px 26px 8px 0; border-bottom: 1px solid var(--line); }
+  .sch__part { display: flex; align-items: center; gap: 10px; padding: 6px 0; }
+  .sch__part .tick { width: 32px; height: 32px; border-radius: 10px; }
+  .sch__part .tick svg { width: 18px; height: 18px; }
+  .sch__part .sch__txt b { font-size: 15px; }
+  .sch__part .sch__amt { font-size: 15px; }
+  .sch__part.is-ok .sch__amt { color: var(--c-green); }
+  .sch__part-add { display: inline-flex; align-items: center; gap: 6px; padding: 6px 0; font-size: 14px; font-weight: 700; color: var(--muted); text-decoration: none; }
+  .sch__part-add svg { width: 16px; height: 16px; }
+  .sch__none { font-size: 15px; padding: 6px 0; }
+  .sch__warn { margin-top: 8px; font-size: 14px; font-weight: 700; color: var(--c-orange); }
+  .sch__sum { display: grid; gap: 6px; margin-top: 14px; }
+  .ov-card { display: grid; gap: 6px; margin-top: 16px; padding: 18px; border-radius: 18px; background: var(--surface, #fff); border: 1px solid var(--line); }
+  .ov-card h2 { font-size: 15px; color: var(--muted); font-weight: 700; margin: 0; }
+  .ov-big { display: grid; gap: 2px; margin: 4px 0 6px; }
+  .ov-big span { font-size: 16px; }
+  .ov-big b { font-size: 32px; font-weight: 800; line-height: 1.1; text-align: start; }
+  .ov-list { display: grid; gap: 10px; }
+  .dv-gap { margin: 8px 0 0; font-weight: 800; font-size: 16px; }
+  .dv-gap.up { color: var(--c-green); } .dv-gap.down { color: var(--c-orange); }
+  .dv-gap--top { margin: 14px 0 4px; padding: 12px 16px; border-radius: 14px; background: color-mix(in srgb, var(--accent) 10%, transparent); }
+  .dv-folders { display: grid; gap: 12px; margin-top: 14px; }
+  .dv-folder { display: flex; align-items: center; gap: 14px; padding: 18px; border-radius: 18px; background: var(--surface, #fff); border: 1px solid var(--line); color: inherit; text-decoration: none; }
+  .dv-folder__ic { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); flex: none; }
+  .dv-folder__ic svg { width: 28px; height: 28px; }
+  .dv-folder__main { flex: 1; display: grid; gap: 2px; min-width: 0; }
+  .dv-folder__main b { font-size: 20px; }
+  .dv-folder__main small { color: var(--muted); font-size: 14px; }
+  .dv-folder__sum { font-size: 20px; font-weight: 800; }
+  .dv-add { display: flex; margin-top: 14px; }
+  .dv-list { display: grid; gap: 10px; }
+  .dv-row { display: grid; gap: 4px; padding: 14px 16px; border-radius: 16px; background: var(--surface, #fff); border: 1px solid var(--line); color: inherit; text-decoration: none; }
+  .dv-row__top { display: flex; justify-content: space-between; font-size: 17px; }
+  .dv-row__sub { color: var(--muted); font-size: 15px; }
+  .dv-row__gap { font-size: 14px; color: var(--muted); }
+  .dv-row__gap b { color: var(--ink, inherit); }
+  .ov-p { display: grid; gap: 8px; padding: 14px 16px; border-radius: 16px; background: var(--surface, #fff); border: 1px solid var(--line); color: inherit; text-decoration: none; }
+  .ov-p > b { font-size: 17px; }
+  .ov-p__g { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; font-size: 15px; }
+  .ov-p__g > div { display: grid; gap: 3px; align-content: start; }
+  .ov-p__g > div + div { border-inline-start: 1px solid var(--line); padding-inline-start: 14px; }
+  .ov-p__g h4 { margin: 0 0 2px; font-size: 13px; color: var(--muted); font-weight: 700; }
+  .ov-p__g p { margin: 0; display: flex; justify-content: space-between; gap: 6px; }
+  .ov-p__g p > span:first-child { color: var(--muted); white-space: nowrap; }
+  .ov-v { display: grid; justify-items: end; line-height: 1.25; }
+  .ov-v small { font-size: 13px; color: var(--muted); font-weight: 600; }
+  .ov-big b, .ov-big small { justify-self: start; }
+  .ov-big small { font-size: 14px; color: var(--muted); font-weight: 600; }
+  .ov-p__g p.s { font-weight: 800; border-top: 1px solid var(--line); padding-top: 4px; margin-top: 2px; }
+  .ov-p__g p.s > span:first-child { color: inherit; }
+  .tick { flex: none; width: 40px; height: 40px; border-radius: 12px; border: 2px solid var(--line); background: var(--surface, #fff); display: grid; place-items: center; cursor: pointer; padding: 0; color: #fff; }
+  .tick svg { width: 24px; height: 24px; stroke-width: 3; }
+  .tick--no:hover { border-color: var(--c-green); }
+  .tick--ok { background: var(--c-green); border-color: var(--c-green); }
+  .tick--wait { background: var(--c-yellow); border-color: var(--c-yellow); }
+  .tick--off { border-style: dashed; cursor: default; background: transparent; }
+  .sch-empty { display: grid; gap: 10px; justify-items: start; }
+  @media (max-width: 959px) { body:has(.nav) .savebar { bottom: calc(74px + env(safe-area-inset-bottom)); padding-bottom: 10px; } body:has(.nav) .app:has(.savebar) { padding-bottom: calc(240px + env(safe-area-inset-bottom)); } }
+  .nc h3 { display: flex; align-items: center; gap: 10px; }
+  .nc-n { width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font-size: 15px; font-weight: 800; }
+  .nc-hint { font-size: 15px; margin: -4px 0 10px; }
+  .nc-quick { margin: 0 0 12px; flex-wrap: wrap; }
+  .nc-rows { display: grid; gap: 8px; margin-bottom: 10px; }
+  .nc-row { display: grid; grid-template-columns: 40px 1fr 112px 46px 30px; gap: 6px; align-items: center; }
+  .nc-row .tick { width: 40px; height: 40px; }
+  .nc-lead { text-align: center; margin: 14px 0 0; font-size: 15px; } .nc-lead a { color: var(--accent); font-weight: 700; }
+  .nc-row input { width: 100%; min-height: 50px; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: var(--radius); background: var(--surface); font-size: 16px; outline: none; color: inherit; font-family: inherit; }
+  .nc-row input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent); }
+  .nc-row .money-in { position: relative; }
+  .nc-row .money-in input { padding-left: 30px; }
+  .nc-row .money-in b { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 15px; }
+  .nc-del { width: 40px; height: 44px; border: 0; background: transparent; color: var(--muted); cursor: pointer; display: grid; place-items: center; }
+  .nc-sum { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: color-mix(in srgb, var(--muted) 10%, transparent); font-size: 15px; }
+  .nc-sum em { font-style: normal; font-weight: 800; }
+  .nc-sum.is-ok { background: color-mix(in srgb, var(--c-green) 14%, transparent); } .nc-sum.is-ok em { color: var(--c-green); }
+  .nc-sum.is-gap { background: color-mix(in srgb, var(--c-orange) 14%, transparent); } .nc-sum.is-gap em { color: var(--c-orange); }
+  @media (max-width: 420px) { .nc-row { grid-template-columns: 36px 1fr 92px 38px 24px; gap: 5px; } .nc-row .tick { width: 36px; height: 36px; } .nc-del { width: 24px; } .nc-row input { padding: 10px 8px; } .nc-row .money-in input { padding-left: 24px; } .nc-row .money-in b { left: 8px; } .nc-pct { font-size: 13px; } }
+
+  .nc-sub { grid-column: 2 / 4; grid-row: 2; display: flex; align-items: center; gap: 8px; margin-top: -2px; }
+  .nc-sub > span:first-child { flex: none; font-size: 14px; font-weight: 700; color: var(--muted); }
+  .nc-sub .money-in { flex: 1; min-width: 0; }
+  .nc-row .nc-sub input { min-height: 42px; font-size: 15px; }
+  .nc-got { grid-column: 2 / -1; grid-row: 3; margin-top: -4px; color: var(--c-green); font-size: 14px; font-weight: 700; }
+  .pay-sheet { position: fixed; inset: 0; z-index: 60; background: rgb(10 14 20 / .5); display: flex; align-items: flex-end; justify-content: center; padding: 12px; }
+  .pay-sheet__box { width: 100%; max-width: 460px; display: grid; gap: 12px; padding: 22px 18px; border-radius: 22px; }
+  .pay-sheet__box h3 { font-size: 20px; font-weight: 800; margin: 0; }
+  .pay-sheet__amt { font-size: 24px; font-weight: 900; margin: -6px 0 0; text-align: right; }
+  .pay-sheet .btn-row { margin: 4px 0 0; } .pay-sheet .btn-row .btn { flex: 1; justify-content: center; }
+  @media (min-width: 700px) { .pay-sheet { align-items: center; } }
+
+  .sch__amt { display: flex; flex-direction: row-reverse; align-items: baseline; gap: 8px; }
+  .sch__amt small { color: var(--muted); font-size: 14px; font-weight: 700; min-width: 38px; text-align: center; }
+  .sch__bar { display: flex; height: 10px; border-radius: 99px; background: color-mix(in srgb, var(--muted) 18%, transparent); overflow: hidden; margin: 4px 0; }
+  .sch__bar i { display: block; height: 100%; background: var(--c-green); }
+  .sch__bar i.w { background: var(--c-yellow); }
+  .sch__got b { color: var(--c-green); }
+  .nc-row .money-in { padding-bottom: 0; }
+  .nc-pct { grid-column: 4; grid-row: 1; font-style: normal; font-size: 14px; font-weight: 800; color: var(--muted); text-align: center; white-space: nowrap; }
+  .nc-row > .tick, .nc-row > .nc-minus { grid-column: 1; grid-row: 1; } .nc-row > input[name=sw] { grid-column: 2; grid-row: 1; } .nc-row > .money-in { grid-column: 3; grid-row: 1; } .nc-row > .nc-del { grid-column: 5; grid-row: 1; }
+  .nc-rows { row-gap: 12px; }
+
+  .sch__more { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 10px; padding: 11px; border: 1.5px dashed var(--line); border-radius: 12px; color: var(--accent); font-weight: 800; text-decoration: none; font-size: 16px; }
+  .sch__more svg { width: 18px; height: 18px; }
+  .nc-grp { margin-bottom: 10px; } .nc-grp:has(> div:empty) { display: none; }
+  .nc-grp h4 { font-size: 15px; font-weight: 800; margin: 4px 0 8px; }
+  .nc-adds, .nc-creds { display: grid; row-gap: 12px; }
+  .nc-minus { display: grid; place-items: center; font-size: 22px; font-weight: 800; color: var(--muted); }
+  .nc-more { display: grid; gap: 8px; }
+  .nc-more .btn { justify-content: center; width: 100%; }
+  .nc-sum__all { flex-basis: 100%; display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding-top: 8px; margin-top: 4px; border-top: 1px solid color-mix(in srgb, var(--muted) 25%, transparent); }
+  .nc-sum__all b:last-child, .nc-sum__all span:nth-last-child(2) { font-weight: 800; }
+
+  .sch__subsum { display: grid; gap: 4px; margin-top: 10px; padding: 12px 14px; border-radius: 12px; background: color-mix(in srgb, var(--accent) 7%, transparent); font-size: 15px; }
+  .sch__subsum > div { display: flex; justify-content: space-between; gap: 10px; }
+  .sch__subsum > div:first-child { font-weight: 800; }
+  .sch__subsum .g b { color: var(--c-green); } .sch__subsum .w b { color: var(--c-yellow); }
+  .sch__ok { flex: none; height: 40px; padding: 0 10px; border-radius: 12px; border: 1.5px solid var(--c-green); background: transparent; color: var(--c-green); font-weight: 800; font-size: 14px; cursor: pointer; font-family: inherit; }
+  .sch__row.is-off .sch__txt b, .sch__row.is-off .sch__amt b { opacity: .6; }
+  .sch__row.is-off { opacity: 1; }
+  @media print {
+    @page { size: A4; margin: 14mm; }
+    html, body { background: #fff !important; }
+    .nav, .top, .fab, .toast { display: none !important; }
+    .app { padding: 0 !important; max-width: none !important; margin: 0 !important; }
+  }`;
+  const st = document.createElement('style');
+  st.textContent = css;
+  document.head.append(st);
+  h.render();
+})();
+</script>
+</body>
+</html>
