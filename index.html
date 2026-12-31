@@ -1646,6 +1646,74 @@ window.BLUEPRINT = {
     return { all, tot, gapAfter };
   }
   const gapTxt = (me, other, d) => d === 0 ? 'אין פער, משכתם אותו סכום' : d > 0 ? `${me} משך ${M(d)} יותר מ${other}` : `${other} משך ${M(-d)} יותר מ${me}`;
+
+  // ---------- רווח: צפוי לפי פרויקט, ובמזומן לפי חודש ושנה ----------
+  const MONTHS = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+  const profitTxt = n => n < 0 ? 'הפסד ' + M(-n) : M(n);
+  function validDate(v) {
+    const m = String(v || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!m) return null;
+    const y = +m[1], mo = +m[2], d = +m[3];
+    const dt = new Date(y, mo - 1, d);
+    return (dt.getFullYear() === y && dt.getMonth() === mo - 1 && dt.getDate() === d) ? { y, mo } : null;
+  }
+  function profitStats() {
+    const projects = rows('projects')
+      .map(pr => { const f = projectFin(pr), c = projSubs(pr.id).committed; return { p: pr, total: f.total, committed: c, profit: f.total - c }; })
+      .filter(x => x.total || x.committed)
+      .sort((a, b) => b.profit - a.profit);
+    const expected = projects.reduce((a, x) => a + x.profit, 0);
+    const inPays = rows('payments_in').filter(x => x.approval === 'אושר');
+    const outPays = rows('payments_out');
+    const cashIn = sum(inPays, 'amount'), cashOut = sum(outPays, 'amount');
+    const bucket = keyOf => {
+      const map = new Map();
+      const add = (pay, field) => { const k = keyOf(pay); if (!k) return; const e = map.get(k.id) || { ...k, in: 0, out: 0 }; e[field] += num(pay.amount); map.set(k.id, e); };
+      inPays.forEach(x => add(x, 'in')); outPays.forEach(x => add(x, 'out'));
+      return [...map.values()].map(e => ({ ...e, profit: e.in - e.out })).sort((a, b) => b.id.localeCompare(a.id));
+    };
+    const months = bucket(x => { const d = validDate(x.date); return d ? { id: d.y + '-' + String(d.mo).padStart(2, '0'), label: MONTHS[d.mo - 1] + ' ' + d.y } : null; });
+    const years = bucket(x => { const d = validDate(x.date); return d ? { id: String(d.y), label: String(d.y) } : null; });
+    const undated = inPays.concat(outPays).filter(x => !validDate(x.date)).length;
+    return { projects, expected, cashIn, cashOut, cash: cashIn - cashOut, months, years, undated };
+  }
+  function profitHtml() {
+    const st = profitStats();
+    const half = n => PARTNERS.map(name => line('חצי ל' + name, profitTxt(n / 2))).join('');
+    const explain = `<section class="ov-card dv-profit-note"><h2>איך מחשבים את הרווח?</h2>
+      <p>רווח צפוי: כמה הפרויקט שווה, פחות מה שהתחייבנו לשלם לקבלנים ולספקים. חצי לבני וחצי לחיים.</p>
+      <p>רווח במזומן: כסף שכבר נכנס מהלקוחות, פחות כסף שכבר יצא לקבלנים ולספקים. גם כאן חצי לכל אחד.</p></section>`;
+    if (!st.projects.length && !st.cashIn && !st.cashOut)
+      return explain + `<section class="section"><div class="empty"><b>עוד אין נתונים</b>הרווח יופיע כאן כשיזינו פרויקטים ותשלומים.</div></section>`;
+    const period = (title, list) => list.length ? `<section class="section"><div class="section__head"><h2>${title}</h2></div>
+      <div class="ov-list">${list.map(e => `<div class="ov-p">
+        <b>${h.esc(e.label)}</b>
+        ${line('נכנס מהלקוחות', M(e.in))}
+        ${line('יצא לקבלנים ולספקים', M(e.out))}
+        ${line('רווח', profitTxt(e.profit), 'fin__row--big')}
+        ${half(e.profit)}
+      </div>`).join('')}</div></section>` : '';
+    return `${explain}
+      <section class="ov-card"><h2>רווח צפוי מכל הפרויקטים</h2>
+        <div class="ov-big"><span>סך הכל צפוי להרוויח</span><b class="ltr ${st.expected < 0 ? 'dv-loss' : ''}">${h.esc(profitTxt(st.expected))}</b></div>
+        ${half(st.expected)}</section>
+      <section class="ov-card"><h2>רווח במזומן עד היום</h2>
+        <div class="ov-big"><span>מה שכבר נכנס פחות מה שכבר יצא</span><b class="ltr ${st.cash < 0 ? 'dv-loss' : ''}">${h.esc(profitTxt(st.cash))}</b></div>
+        ${line('נכנס מהלקוחות', M(st.cashIn))}
+        ${line('יצא לקבלנים ולספקים', M(st.cashOut))}
+        ${half(st.cash)}
+        ${st.undated ? '<p class="muted">יש תשלומים בלי תאריך. הם נספרים בסך הכל, אבל לא בחודשים ובשנים.</p>' : ''}</section>
+      ${st.projects.length ? `<section class="section"><div class="section__head"><h2>רווח לפי פרויקט</h2></div>
+        <div class="ov-list">${st.projects.map(x => `<a class="ov-p" href="#/t/projects/${h.esc(x.p.id)}">
+          <b>${h.esc(x.p.name)}</b>
+          ${line('הפרויקט שווה', M(x.total))}
+          ${line('התחייבנו לקבלנים ולספקים', M(x.committed))}
+          ${line('רווח צפוי', profitTxt(x.profit), 'fin__row--big')}
+          ${half(x.profit)}
+        </a>`).join('')}</div></section>` : ''}
+      ${period('רווח לפי חודשים', st.months)}
+      ${period('רווח לפי שנים', st.years)}`;
+  }
   L.view('dividend', params => {
     if (!h.dividendUnlocked()) return h.dividendGate();
     const { all, tot, gapAfter } = partnerStats();
@@ -1685,7 +1753,8 @@ window.BLUEPRINT = {
           <span class="dv-folder__ic">${h.icon('folder')}</span>
           <span class="dv-folder__main"><b>${h.esc(n)}</b><small>${mine.length} משיכות${last ? ' · אחרונה ב-' + h.esc(dFull(last.date)) : ''}</small></span>
           <b class="ltr dv-folder__sum">${h.esc(M(tot[n]))}</b>
-        </a>`; }).join('')}</div>`;
+        </a>`; }).join('')}</div>
+      ${profitHtml()}`;
   });
 
 
@@ -2111,6 +2180,8 @@ window.BLUEPRINT = {
   .dv-row__sub { color: var(--muted); font-size: 15px; }
   .dv-row__gap { font-size: 14px; color: var(--muted); }
   .dv-row__gap b { color: var(--ink, inherit); }
+  .dv-profit-note p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.55; }
+  .dv-loss { color: var(--c-orange); }
   .ov-p { display: grid; gap: 8px; padding: 14px 16px; border-radius: 16px; background: var(--surface, #fff); border: 1px solid var(--line); color: inherit; text-decoration: none; }
   .ov-p > b { font-size: 17px; }
   .ov-p__g { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; font-size: 15px; }
