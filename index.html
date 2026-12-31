@@ -467,6 +467,14 @@ h1, h2, h3 { font-family: var(--font-head); font-weight: var(--head-weight); lin
   .dv-partner__big b { font-size: 28px; }
   .dv-partner .fin__row { flex-direction: column; gap: 0; }
 }
+.ov-cust__name { display: block; font-size: 24px; font-family: var(--font-head); font-weight: var(--head-weight); color: inherit; text-decoration: none; margin-bottom: 2px; }
+.ov-cust__proj { display: block; font-size: 16px; font-weight: 700; color: var(--muted); text-decoration: none; margin: 6px 0 8px; }
+.ov-cust .sch__bar { margin: 8px 0 4px; }
+.ov-table { background: var(--surface-2); border-radius: var(--radius); padding: 6px 14px; margin-top: 6px; }
+.ov-cust__sub { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 8px; }
+.sch__bar { display: flex; height: 12px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); overflow: hidden; margin: 10px 0 6px; }
+.sch__bar i { display: block; height: 100%; background: var(--c-green, #16A34A); }
+.sch__bar i.w { background: var(--c-orange, #F59E0B); }
 </style>
 <script>// מבנה המערכת. הפורמט המלא: library/blueprint-format.md
 window.BLUEPRINT = {
@@ -1651,32 +1659,60 @@ window.BLUEPRINT = {
   }
   L.view('overview', () => {
     const open = rows('projects').filter(p => p.stage !== 'נמסר')
-      .map(p => ({ p, f: projectFin(p) })).sort((a, b) => b.f.total - a.f.total);
+      .map(p => ({ p, f: projectFin(p) }));
     const T = k => open.reduce((a, x) => a + x.f[k], 0);
     const total = T('total'), got = T('received'), wait = T('pending'), left = T('left');
     const bar = (a, b, w = 0) => `<div class="sch__bar" role="img" aria-label="${pctTxt(a, b)}"><i style="width:${Math.min(100, pct(a, b))}%"></i>${w ? `<i class="w" style="width:${Math.min(100 - Math.min(100, pct(a, b)), pct(w, b))}%"></i>` : ''}</div>`;
     const pz = (a, b) => b ? pctTxt(a, b) : '0%';
     const row = (label, v, of, cls = '') => line(label, M(v) + `  (${pz(v, of)})`, cls);
-    const pv = (v, of) => `<span class="ov-v"><b class="ltr">${h.esc(M(v))}</b><small>${pz(v, of)}</small></span>`;
-    const proj = x => `<a class="ov-p" href="#/t/projects/${h.esc(x.p.id)}">
-        <b>${h.esc(x.p.name)}</b>
-        <div class="ov-p__g">
-          <div>
-            <p><span>שווי</span>${pv(x.f.total, x.f.total)}</p>
-            <p><span>התקבל</span>${pv(x.f.received, x.f.total)}</p>
-            <p class="s"><span>נשאר לקבל</span>${pv(x.f.left, x.f.total)}</p></div>
-        </div></a>`;
-    return `${h.top('סקירה', `${open.length} פרויקטים פתוחים`)}
+    // טבלה אחת: כמה אמור לשלם, כמה שילם כבר, כמה לא שילם ונשאר לו לשלם
+    const payTable = f => `<div class="fin ov-table">
+        ${line('סך הכל אמור לשלם', M(f.total), 'fin__row--strong')}
+        ${row('שילם כבר', f.received, f.total, 'sch__got')}
+        ${f.pending ? row('ממתין לאישור', f.pending, f.total, 'fin__row--wait') : ''}
+        ${row('לא שילם — נשאר לו לשלם', f.left, f.total, 'fin__row--big')}
+      </div>`;
+    // קיבוץ לפי לקוח: רק לקוחות עם פרויקטים פתוחים
+    const byCust = new Map();
+    open.forEach(x => {
+      const cid = x.p.customer || '';
+      const e = byCust.get(cid) || { cust: byId('customers', cid), items: [], f: { total: 0, received: 0, pending: 0, left: 0 } };
+      e.items.push(x);
+      ['total', 'received', 'pending', 'left'].forEach(k => { e.f[k] += x.f[k]; });
+      byCust.set(cid, e);
+    });
+    const custs = [...byCust.values()].sort((a, b) => b.f.left - a.f.left);
+    const custCard = e => {
+      const name = e.cust ? e.cust.name : 'לקוח בלי שם';
+      const title = e.cust
+        ? `<a class="ov-cust__name" href="#/t/customers/${h.esc(e.cust.id)}">${h.esc(name)}</a>`
+        : `<span class="ov-cust__name">${h.esc(name)}</span>`;
+      if (e.items.length === 1) {
+        const x = e.items[0];
+        return `<div class="ov-p ov-cust">${title}
+          <a class="ov-cust__proj" href="#/t/projects/${h.esc(x.p.id)}">${h.esc(x.p.name)}</a>
+          ${bar(x.f.received, x.f.total, x.f.pending)}
+          ${payTable(x.f)}</div>`;
+      }
+      return `<div class="ov-p ov-cust">${title}
+        ${bar(e.f.received, e.f.total, e.f.pending)}
+        ${payTable(e.f)}
+        ${e.items.slice().sort((a, b) => b.f.left - a.f.left).map(x => `<div class="ov-cust__sub">
+          <a class="ov-cust__proj" href="#/t/projects/${h.esc(x.p.id)}">${h.esc(x.p.name)}</a>
+          ${payTable(x.f)}</div>`).join('')}
+      </div>`;
+    };
+    return `${h.top('סקירה', `${custs.length} לקוחות · ${open.length} פרויקטים פתוחים`)}
       <section class="ov-card">
         <h2>מול לקוחות</h2>
         <div class="ov-big"><span>סך הכל מקבלים מלקוחות</span><b class="ltr">${h.esc(M(total))}</b><small>${total ? '100%' : '0%'}</small></div>
         ${bar(got, total, wait)}
-        ${row('התקבל', got, total, 'sch__got')}
+        ${row('שולם כבר', got, total, 'sch__got')}
         ${wait ? row('ממתין לאישור', wait, total, 'fin__row--wait') : ''}
         ${row('נשאר לקבל', left, total, 'fin__row--big')}
       </section>
-      <section class="section"><div class="section__head"><h2>לפי פרויקט</h2></div>
-        <div class="ov-list">${open.length ? open.map(proj).join('') : '<p class="muted">אין כרגע פרויקטים פתוחים.</p>'}</div></section>`;
+      <section class="section"><div class="section__head"><h2>לפי לקוח</h2></div>
+        <div class="ov-list">${custs.length ? custs.map(custCard).join('') : '<div class="empty"><b>אין כרגע לקוחות עם פרויקטים פתוחים</b>כשיהיה פרויקט פתוח, יופיע כאן לכל לקוח כמה שילם כבר וכמה נשאר לו לשלם.</div>'}</div></section>`;
   });
   // ---------- מסך דיבידנד: תיקייה לבני ותיקייה לחיים ----------
   const PARTNERS = ['בני', 'חיים'];
@@ -1742,20 +1778,20 @@ window.BLUEPRINT = {
   }
   function profitHtml(tot) {
     const st = profitStats();
-    const halfRows = n => PARTNERS.map(name => line(name + ' הרוויח', profitTxt(n / 2), 'dv-half')).join('');
+    const halfRows = n => PARTNERS.map(name => line(name + ' קיבל', profitTxt(n / 2), 'dv-half')).join('');
     const explain = `<section class="ov-card dv-profit-note"><h2>איך קוראים את זה?</h2>
-      <p>רווח במזומן זה כסף שנכנס מלקוחות פחות כסף ששולם לקבלנים. בני הרוויח חצי וחיים הרוויח חצי.</p>
+      <p>רווח במזומן זה כסף שנכנס מלקוחות פחות כסף ששולם לקבלנים. בני קיבל חצי וחיים קיבל חצי.</p>
       <p>שבוע נספר מחמישי עד רביעי, כי ביום חמישי מקבלים כסף.</p>
       <p>רווח צפוי זה כמה הפרויקטים שווים פחות מה שהתחייבנו לקבלנים. גם כאן חצי לכל אחד.</p></section>`;
     const partnerCards = `<div class="dv-partners">${PARTNERS.map(name => `<section class="ov-card dv-partner">
-        <h2>${h.esc(name)} הרוויח</h2>
+        <h2>${h.esc(name)} קיבל</h2>
         <div class="dv-partner__big"><span>עד היום במזומן</span><b class="ltr ${st.cash < 0 ? 'dv-loss' : ''}">${h.esc(profitTxt(st.cash / 2))}</b></div>
-        ${line(name + ' צפוי להרוויח עוד', profitTxt(st.expected / 2))}
+        ${line(name + ' עוד צפוי לקבל', profitTxt(st.expected / 2))}
         ${line('משך עד היום', M(tot[name]))}
       </section>`).join('')}</div>`;
     if (!st.projects.length && !st.cashIn && !st.cashOut)
       return partnerCards + explain + `<section class="section"><div class="empty dv-empty"><b>עוד אין נתונים</b>
-        הפירוט יופיע כאן כשיזינו תשלומים מלקוחות ותשלומים לקבלנים: כמה הרוויח כל אחד בכל שבוע, חודש ושנה, ומאיזה פרויקט.
+        הפירוט יופיע כאן כשיזינו תשלומים מלקוחות ותשלומים לקבלנים: כמה קיבל כל אחד בכל שבוע, חודש ושנה, ומאיזה פרויקט.
         <div class="btn-row dv-empty__btns">
           <a class="btn btn--primary" href="#/t/payments_in/new">${h.icon('plus')}תשלום מלקוח</a>
           <a class="btn btn--ghost" href="#/t/payments_out/new">${h.icon('plus')}תשלום לקבלן</a>
@@ -1821,7 +1857,7 @@ window.BLUEPRINT = {
             </a>`; }).join('') : `<div class="empty"><b>עוד אין משיכות</b>לוחצים על "משיכה חדשה" כדי להוסיף.</div>`}</div></section>`;
     }
     const d = tot[PARTNERS[0]] - tot[PARTNERS[1]];
-    return `${h.top('דיבידנד', 'כמה כל אחד מרוויח, ומאיפה')}
+    return `${h.top('דיבידנד', 'כמה כל אחד קיבל, ואיך הוא קיבל')}
       ${profitHtml(tot)}
       <section class="section"><div class="section__head"><h2>משיכות</h2></div></section>
       <p class="dv-gap dv-gap--top">${h.esc(gapTxt(PARTNERS[0], PARTNERS[1], d))}</p>
